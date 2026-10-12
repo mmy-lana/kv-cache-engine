@@ -1,0 +1,3 @@
+@import "tailwindcss";
+@theme { --color-brand: #2563eb; }
+@layer base { button,a,input,select,textarea { min-width:44px; min-height:44px; } }

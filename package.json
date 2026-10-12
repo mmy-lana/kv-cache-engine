@@ -1,0 +1,21 @@
+{
+  "name": "kv-cache-engine",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "predev": "docker compose up -d",
+    "dev": "pnpm --parallel --filter ./apps/web dev",
+    "build": "pnpm --filter ./apps/web build"
+  },
+  "dependencies": {
+    "react": "latest",
+    "tailwindcss": "latest"
+  },
+  "devDependencies": {
+    "vite": "latest",
+    "@vitejs/plugin-react": "latest"
+  }
+}
