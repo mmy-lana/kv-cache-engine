@@ -2,13 +2,15 @@
   "name": "kv-cache-engine",
   "private": true,
   "workspaces": [
-    "apps/web",
+    "apps/*",
     "packages/*"
   ],
   "scripts": {
     "predev": "docker compose up -d",
     "dev": "pnpm --parallel --filter ./apps/web dev",
-    "build": "pnpm --filter ./apps/web build"
+    "build": "pnpm --filter ./apps/web build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test"
   },
   "dependencies": {
     "react": "latest",

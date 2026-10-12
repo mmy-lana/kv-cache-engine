@@ -1,19 +1,3 @@
-# Architecture — kv-cache-engine
-
-Frontend: react on port 5111. Backend: rust on port 8111. Database: in-memory. CORS allowlist: http://localhost:5111.
-
-## Required topology
-- `apps/web/` frontend with Tailwind v4 (`@import "tailwindcss"` and `@theme`).
-- `apps/api/` native rust backend; its manifest and entrypoint are native to the runtime.
-- `packages/shared/` versioned DTOs shared with the frontend.
-- `docker/` deployment assets.
-
-## Responsive contract
-Cards must be verified at 360px, 390px, and 430px; controls reserve 44x44px minimum touch envelopes.
-
-## Persistence and API
-DDL/ORM migrations, DTOs, validation, pagination, and error envelopes are mandatory and must remain synchronized.
-
 ## 1. System Overview
 
 kv-cache-engine is a production-grade, single-node in-memory key-value cache with TTL expiry, LRU eviction, CAS (compare-and-set) semantics, a live stats inspector, a JSON tree explorer UI, and optional Turso/LibSQL snapshot persistence. The backend is a Rust Axum service running on the Tokio async runtime; the frontend is a React SPA styled as a high-tech terminal. All shared data contracts live in a `packages/shared` DTO package consumed by both sides.
