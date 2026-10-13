@@ -1,0 +1,9 @@
+{
+  "name": "@kv-cache-engine/backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "test": "bash scripts/test.sh"
+  }
+}

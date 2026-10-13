@@ -5,3 +5,7 @@ bin/
 *.db
 coverage/
 repomix-output.xml
+.pnpm-store/
+target/
+.docker/
+.cache/

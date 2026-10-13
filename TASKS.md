@@ -3,14 +3,14 @@
 Legend: `[ ]` open · `[x]` done. Tasks are sequential; each task ends with a verifiable exit criterion.
 
 ### Task 1 — Environment Baseline, Shared Contracts & DB (Engine) Init
-- [ ] Scaffold Turborepo + pnpm workspaces: root `package.json`, `pnpm-workspace.yaml`, `turbo.json` with `build`/`dev`/`lint`/`test` pipelines (backend wired via cargo script tasks).
-- [ ] Create `packages/shared` with DTOs: `ApiResponseEnvelope<T>`, `ApiError`, `ResponseMeta`, `ErrorCode`, `EntryDto`, `KeyListDto`, `SetRequest`, `CasRequest`, `StatsDto`, `SnapshotDto`, zod schemas + golden fixtures.
-- [ ] Initialize Rust crate `backend/`: latest stable toolchain, `axum` + `tokio` + `serde` + `tower-http` + `tracing` dependencies, `main.rs` booting Tokio, tracing-subscriber JSON logs, Axum listener on **0.0.0.0:8111**, `GET /api/health` returning envelope with `{status:"ok", uptime_ms}`.
-- [ ] Implement `state.rs`: `AppState` with `Arc<RwLock<CacheMap>>`, atomic metrics, `EngineConfig` from env (capacity, default TTL, max value bytes).
-- [ ] Implement engine skeleton `engine/`: `Entry { key, value: serde_json::Value, expires_at: Option<i64>, created_at: i64, hit_count: u64 }`, `CacheMap { HashMap + LRU OrderedList + expiry BTreeMap index, bytes_used }`, insert/get/remove/peek primitives.
-- [ ] Spawn TTL sweeper task with Notify wakeup and max-1000ms sleep; unit test: entry set with 50 ms TTL disappears after sweep and metrics increment.
-- [ ] Wire middleware stack: request-id, trace, catch-panic, body limit, CORS (allow `http://localhost:5111`), rate limiter, optional admin-token layer; all errors funnel through `AppError → ApiResponseEnvelope`.
-- [ ] Frontend baseline: Vite React SPA on **5111**, `lib/api.ts` typed client with envelope unwrapping, dark terminal base styles, smoke route rendering.
+- [x] Scaffold Turborepo + pnpm workspaces: root `package.json`, `pnpm-workspace.yaml`, `turbo.json` with `build`/`dev`/`lint`/`test` pipelines (backend wired via cargo script tasks).
+- [x] Create `packages/shared` with DTOs: `ApiResponseEnvelope<T>`, `ApiError`, `ResponseMeta`, `ErrorCode`, `EntryDto`, `KeyListDto`, `SetRequest`, `CasRequest`, `StatsDto`, `SnapshotDto`, zod schemas + golden fixtures.
+- [x] Initialize Rust crate `backend/`: latest stable toolchain, `axum` + `tokio` + `serde` + `tower-http` + `tracing` dependencies, `main.rs` booting Tokio, tracing-subscriber JSON logs, Axum listener on **0.0.0.0:8111**, `GET /api/health` returning envelope with `{status:"ok", uptime_ms}`.
+- [x] Implement `state.rs`: `AppState` with `Arc<RwLock<CacheMap>>`, atomic metrics, `EngineConfig` from env (capacity, default TTL, max value bytes).
+- [x] Implement engine skeleton `engine/`: `Entry { key, value: serde_json::Value, expires_at: Option<i64>, created_at: i64, hit_count: u64 }`, `CacheMap { HashMap + LRU OrderedList + expiry BTreeMap index, bytes_used }`, insert/get/remove/peek primitives.
+- [x] Spawn TTL sweeper task with Notify wakeup and max-1000ms sleep; unit test: entry set with 50 ms TTL disappears after sweep and metrics increment.
+- [x] Wire middleware stack: request-id, trace, catch-panic, body limit, CORS (allow `http://localhost:5111`), rate limiter, optional admin-token layer; all errors funnel through `AppError → ApiResponseEnvelope`.
+- [x] Frontend baseline: Vite React SPA on **5111**, `lib/api.ts` typed client with envelope unwrapping, dark terminal base styles, smoke route rendering.
 - [ ] **Exit criterion**: `pnpm turbo build test` green; `curl http://localhost:8111/api/health` and `curl http://localhost:5111` both succeed; envelope shape matches shared fixtures.
 
 ### Task 2 — Design System Primitives & Atomic UI

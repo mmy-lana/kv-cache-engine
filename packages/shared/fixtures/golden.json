@@ -1,0 +1,176 @@
+{
+  "comment": "Golden fixtures for DTO conformance. The Rust tests/dto_conformance.rs serializes canonical values and asserts byte-exact equality with these JSON values. Kept deterministic: no floating point beyond exact ints, fixed uuid/timestamp strings.",
+  "entry_dto": {
+    "key": "user:42",
+    "value": {
+      "id": 42,
+      "tags": [
+        "a",
+        "b"
+      ],
+      "nested": {
+        "ok": true,
+        "ratio": null
+      }
+    },
+    "expires_at": 1735689600000,
+    "created_at": 1735689540000,
+    "hit_count": 3,
+    "size_bytes": 11
+  },
+  "entry_dto_no_expiry": {
+    "key": "immortal",
+    "value": "hello",
+    "created_at": 1735689540000,
+    "hit_count": 0,
+    "size_bytes": 7
+  },
+  "key_list_dto": {
+    "keys": [
+      {
+        "key": "alpha",
+        "expires_at": null,
+        "created_at": 1000,
+        "size_bytes": 2
+      },
+      {
+        "key": "beta",
+        "expires_at": 2000,
+        "created_at": 1500,
+        "size_bytes": 5
+      }
+    ],
+    "total": 2,
+    "returned": 2
+  },
+  "stats_dto": {
+    "key_count": 12,
+    "bytes_used": 3456,
+    "capacity_entries": 100000,
+    "capacity_bytes": 268435456,
+    "hits": 80,
+    "misses": 20,
+    "sets": 50,
+    "deletes": 5,
+    "evictions_ttl": 3,
+    "evictions_lru": 7,
+    "hit_ratio": 0.8,
+    "uptime_secs": 3600
+  },
+  "set_result": {
+    "key": "user:42",
+    "created": true,
+    "expires_at": 1735689600000,
+    "evicted": 0
+  },
+  "cas_request": {
+    "key": "user:42",
+    "expected": {
+      "id": 41
+    },
+    "new_value": {
+      "id": 42
+    },
+    "ttl_secs": 60
+  },
+  "set_request": {
+    "key": "user:42",
+    "value": [
+      1,
+      2,
+      3
+    ],
+    "ttl_secs": 30,
+    "only_if_absent": true
+  },
+  "ttl_result": {
+    "key": "user:42",
+    "ttl_ms": 59999
+  },
+  "delete_result": {
+    "key": "user:42",
+    "deleted": true
+  },
+  "exists_result": {
+    "key": "user:42",
+    "exists": true,
+    "expires_at": 1735689600000
+  },
+  "flush_result": {
+    "flushed": 4,
+    "freed_bytes": 2048
+  },
+  "health_result": {
+    "status": "ok",
+    "uptime_ms": 1000,
+    "version": "0.1.0",
+    "persistence_enabled": false
+  },
+  "error_conflict": {
+    "code": "conflict",
+    "message": "value mismatch for key user:42",
+    "details": {
+      "id": 41
+    }
+  },
+  "error_not_found": {
+    "code": "not_found",
+    "message": "key not found"
+  },
+  "error_codes": [
+    "bad_request",
+    "unauthorized",
+    "not_found",
+    "conflict",
+    "payload_too_large",
+    "rate_limited",
+    "persistence_disabled",
+    "persistence_error",
+    "capacity_exceeded",
+    "internal_error"
+  ],
+  "envelope_success": {
+    "success": true,
+    "data": {
+      "key": "user:42",
+      "deleted": true
+    },
+    "error": null,
+    "meta": {
+      "request_id": "00000000-0000-4000-8000-000000000001",
+      "timestamp": "2026-01-01T00:00:00Z",
+      "duration_ms": 1.25
+    }
+  },
+  "envelope_error": {
+    "success": false,
+    "data": null,
+    "error": {
+      "code": "not_found",
+      "message": "key not found"
+    },
+    "meta": {
+      "request_id": "00000000-0000-4000-8000-000000000002",
+      "timestamp": "2026-01-01T00:00:01Z",
+      "duration_ms": 2.5
+    }
+  },
+  "snapshot_summary": {
+    "snapshot_name": "nightly",
+    "entry_count": 9,
+    "total_bytes": 4096,
+    "source": "manual",
+    "created_at": 1735689600000
+  },
+  "snapshot_save_result": {
+    "snapshot_name": "nightly",
+    "entries_saved": 9,
+    "bytes_saved": 4096,
+    "created_at": 1735689600000
+  },
+  "snapshot_load_result": {
+    "snapshot_name": "nightly",
+    "restored": 8,
+    "skipped_expired": 1
+  }
+}

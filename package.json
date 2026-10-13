@@ -6,18 +6,13 @@
     "packages/*"
   ],
   "scripts": {
-    "predev": "docker compose up -d",
-    "dev": "pnpm --parallel --filter ./apps/web dev",
-    "build": "pnpm --filter ./apps/web build",
-    "lint": "pnpm -r lint",
-    "test": "pnpm -r test"
-  },
-  "dependencies": {
-    "react": "latest",
-    "tailwindcss": "latest"
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "dev": "turbo run dev"
   },
   "devDependencies": {
-    "vite": "latest",
-    "@vitejs/plugin-react": "latest"
-  }
+    "turbo": "^2.3.3"
+  },
+  "packageManager": "pnpm@12.11.2"
 }
