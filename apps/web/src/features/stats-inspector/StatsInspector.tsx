@@ -1,8 +1,9 @@
 /** Stats Inspector — StatChip grid + rolling hit-ratio sparkline + poll
  * selector (specs/04 §1). */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import type { StatsDto } from "@kv-cache-engine/shared";
-import { api, ApiClientError } from "../../lib/api";
+import { api } from "../../lib/api";
 import { StatChip } from "../../components/ui/StatChip";
 import { Badge, Spinner } from "../../components/ui/Atoms";
 import { Panel } from "../../components/ui/Panel";
@@ -23,40 +24,26 @@ function fmtUptime(secs: number): string {
 }
 
 export function StatsInspector() {
-  const [stats, setStats] = useState<StatsDto | null>(null);
-  const [error, setError] = useState<string | null>(null);
   const [poll, setPoll] = useState<PollInterval>(5000);
-  const [loading, setLoading] = useState(true);
   const ratioWindow = useRef<number[]>([]);
   const prev = useRef<StatsDto | null>(null);
 
-  const refresh = useCallback(async () => {
-    try {
-      const { data } = await api.stats();
-      const last = prev.current;
-      if (!last || last.hits !== data.hits || last.misses !== data.misses) {
-        const reads = data.hits + data.misses;
-        ratioWindow.current = [
-          ...ratioWindow.current.slice(-19),
-          reads === 0 ? 0 : data.hits / reads,
-        ];
-      }
-      prev.current = data;
-      setStats(data);
-      setError(null);
-    } catch (err) {
-      setError(err instanceof ApiClientError ? `${err.code}: ${err.message}` : "backend unreachable");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  // Server state via React Query; refetchInterval follows the poll selector.
+  const { data: stats, error, isFetching: loading, refetch } = useQuery({
+    queryKey: ["stats"],
+    queryFn: async () => (await api.stats()).data,
+    refetchInterval: poll === 0 ? false : poll,
+  });
 
   useEffect(() => {
-    refresh();
-    if (poll === 0) return;
-    const iv = setInterval(refresh, poll);
-    return () => clearInterval(iv);
-  }, [poll, refresh]);
+    if (!stats) return;
+    const last = prev.current;
+    if (!last || last.hits !== stats.hits || last.misses !== stats.misses) {
+      const reads = stats.hits + stats.misses;
+      ratioWindow.current = [...ratioWindow.current.slice(-19), reads === 0 ? 0 : stats.hits / reads];
+    }
+    prev.current = stats;
+  }, [stats]);
 
   const trendOf = (get: (s: StatsDto) => number, cur: StatsDto | null) =>
     cur && prev.current ? get(cur) - get(prev.current) : null;
@@ -86,7 +73,7 @@ export function StatsInspector() {
           ))}
           <button
             type="button"
-            onClick={refresh}
+            onClick={() => refetch()}
             aria-label="manual refresh"
             className="min-h-[36px] border border-[var(--color-border)] px-2 font-mono text-[var(--text-micro)] text-[var(--color-text)]"
           >
@@ -96,7 +83,9 @@ export function StatsInspector() {
       }
     >
       {error ? (
-        <div className="p-4 font-mono text-[var(--color-red)]">{error}</div>
+        <div className="p-4 font-mono text-[var(--color-red)]">
+          {error instanceof Error ? error.message : "backend unreachable"}
+        </div>
       ) : !stats ? (
         <Spinner label="loading stats" />
       ) : (

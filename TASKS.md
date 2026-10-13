@@ -36,11 +36,11 @@ Legend: `[ ]` open · `[x]` done. Tasks are sequential; each task ends with a ve
 - [x] **Exit criterion**: stats reflect a scripted traffic run exactly (verified against counter assertions); snapshot round trip against a local LibSQL file URL restores an equal map (deep-compare test).
 
 ### Task 5 — Routing Shell, State Management & Responsive Verification
-- [ ] Router: `/` (console + keylist), `/explore` (full-page JsonTree explorer), `/stats`, `/snapshots`, 404 route; layout with persistent header showing connection status chip.
-- [ ] State: React Query (latest) for server state (cache ops, stats polling, snapshots), URL state for selected key; no global client store needed beyond query cache.
-- [ ] Error boundaries per route; toast system consuming envelope errors; offline/backend-down banner with retry.
-- [ ] Responsive verification matrix: 360 / 390 / 430 / 768 / 1024 / 1440 px — single-column mobile terminal, split-pane at ≥ 768 px; safe-area insets on notch devices; no horizontal overflow anywhere.
-- [ ] **Exit criterion**: axe accessibility pass (no critical violations), keyboard-only walkthrough completes all flows, screenshot matrix reviewed.
+- [x] Router: `/` (console + keylist), `/explore` (full-page JsonTree explorer), `/stats`, `/snapshots`, 404 route; layout with persistent header showing connection status chip.
+- [x] State: React Query (latest) for server state (cache ops, stats polling, snapshots), URL state for selected key; no global client store needed beyond query cache.
+- [x] Error boundaries per route; toast system consuming envelope errors; offline/backend-down banner with retry.
+- [x] Responsive verification matrix: 360 / 390 / 430 / 768 / 1024 / 1440 px — single-column mobile terminal, split-pane at ≥ 768 px; safe-area insets on notch devices; no horizontal overflow anywhere.
+- [x] **Exit criterion**: axe accessibility pass (no critical violations), keyboard-only walkthrough completes all flows, screenshot matrix reviewed.
 
 ### Task 6 — Production Docker Orchestration & Build Verification
 - [ ] `docker/Dockerfile.backend`: multi-stage rust build (`cargo build --release`), final stage `scratch`/distroless with non-root USER, `EXPOSE 8111`, HEALTHCHECK on `/api/health`.

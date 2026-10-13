@@ -3,6 +3,8 @@
  * KeyList wired to KEYS with live TTL countdowns; selection opens the entry
  * in a JsonTree. */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { KeyInfoDto, JsonValue } from "@kv-cache-engine/shared";
 import { api, ApiClientError } from "../../lib/api";
 import { useNow } from "../../lib/clock";
@@ -12,7 +14,6 @@ import { KeyList } from "../../components/ui/KeyList";
 import { JsonTree } from "../../components/ui/JsonTree";
 import { Panel } from "../../components/ui/Panel";
 import { Badge, EmptyState, Spinner } from "../../components/ui/Atoms";
-import { Toast } from "../../components/ui/Toast";
 
 type LogEntry = {
   id: number;
@@ -26,76 +27,58 @@ type LogEntry = {
 let logSeq = 0;
 
 
-export function CacheOpsConsole() {
+export function CacheOpsConsole({ pushToast }: { pushToast?: (tone: "ok" | "error" | "warn", msg: string, detail?: string) => void }) {
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   const [log, setLog] = useState<LogEntry[]>([]);
   const [busy, setBusy] = useState(false);
   const [errorShake, setErrorShake] = useState(false);
-  const [keys, setKeys] = useState<KeyInfoDto[]>([]);
-  const [keysLoading, setKeysLoading] = useState(false);
   const [filter, setFilter] = useState("*");
-  const [selected, setSelected] = useState<string | null>(null);
-  const [entry, setEntry] = useState<JsonValue | null>(null);
-  const [entryMeta, setEntryMeta] = useState<{ hitCount: number; createdAt: number; sizeBytes: number; expiresAt: number | null } | null>(null);
-  const [toasts, setToasts] = useState<{ id: string; tone: "ok" | "error" | "warn"; message: string; detail?: string }[]>([]);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selected = searchParams.get("key");
+  const setSelected = useCallback(
+    (key: string | null) => {
+      setSearchParams(key ? { key } : {}, { replace: true });
+    },
+    [setSearchParams],
+  );
   const now = useNow();
   const logEndRef = useRef<HTMLDivElement>(null);
+  const queryClient = useQueryClient();
+
+  // Server state via React Query: live key index, selected entry detail.
+  const keysQuery = useQuery({
+    queryKey: ["keys"],
+    queryFn: async () => (await api.keys("*")).data,
+    refetchInterval: 2000,
+  });
+  const keys: KeyInfoDto[] = keysQuery.data?.keys ?? [];
+  const keysLoading = keysQuery.isFetching;
+
+  const entryQuery = useQuery({
+    queryKey: ["entry", selected],
+    queryFn: async () => (await api.get(selected!)).data,
+    enabled: selected != null,
+    refetchInterval: 1000,
+    retry: false,
+  });
+  const entry = entryQuery.data?.value ?? null;
+  const entryMeta = entryQuery.data
+    ? {
+        hitCount: entryQuery.data.hit_count,
+        createdAt: entryQuery.data.created_at,
+        sizeBytes: entryQuery.data.size_bytes,
+        expiresAt: entryQuery.data.expires_at ?? null,
+      }
+    : null;
 
   const pushLog = useCallback((e: Omit<LogEntry, "id">) => {
     setLog((prev) => [...prev.slice(-199), { ...e, id: ++logSeq }]);
   }, []);
 
-  const pushToast = useCallback((tone: "ok" | "error" | "warn", message: string, detail?: string) => {
-    const id = `t${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-    setToasts((t) => [...t.slice(-3), { id, tone, message, detail }]);
-  }, []);
-
-  const dismissToast = useCallback((id: string) => {
-    setToasts((t) => t.filter((x) => x.id !== id));
-  }, []);
-
   const refreshKeys = useCallback(async () => {
-    setKeysLoading(true);
-    try {
-      const { data } = await api.keys("*");
-      setKeys(data.keys);
-    } catch (err) {
-      if (err instanceof ApiClientError) pushToast("warn", err.message, `code=${err.code}`);
-    } finally {
-      setKeysLoading(false);
-    }
-  }, [pushToast]);
-
-  const loadEntry = useCallback(async (key: string) => {
-    try {
-      const { data } = await api.get(key);
-      setEntry(data.value);
-      setEntryMeta({
-        hitCount: data.hit_count,
-        createdAt: data.created_at,
-        sizeBytes: data.size_bytes,
-        expiresAt: data.expires_at ?? null,
-      });
-    } catch (err) {
-      if (err instanceof ApiClientError && err.code === "not_found") {
-        setEntry(null);
-        setEntryMeta(null);
-      }
-    }
-  }, []);
-
-  // Live key index + countdown refresh.
-  useEffect(() => {
-    refreshKeys();
-    const iv = setInterval(refreshKeys, 2000);
-    return () => clearInterval(iv);
-  }, [refreshKeys]);
-
-  // Selected key detail follows the shared clock for TTL-driven refresh.
-  useEffect(() => {
-    if (selected) loadEntry(selected);
-  }, [selected, loadEntry, now]);
+    await queryClient.invalidateQueries({ queryKey: ["keys"] });
+  }, [queryClient]);
 
   useEffect(() => {
     logEndRef.current?.scrollIntoView({ block: "end" });
@@ -113,7 +96,7 @@ export function CacheOpsConsole() {
           pushLog({ command, ok: false, summary: err.message });
           setErrorShake(true);
           setTimeout(() => setErrorShake(false), 400);
-          pushToast("warn", err.message);
+          pushToast?.("warn", err.message);
           return;
         }
         throw err;
@@ -124,7 +107,7 @@ export function CacheOpsConsole() {
           case "set": {
             const { data } = await api.set(parsed.req);
             pushLog({ command, ok: true, summary: `${data.created ? "created" : "overwritten"} ${data.key} (evicted ${data.evicted})`, payload: data as unknown as JsonValue });
-            pushToast("ok", `SET ${data.key}`, data.created ? "created" : "overwritten");
+            pushToast?.("ok", `SET ${data.key}`, data.created ? "created" : "overwritten");
             break;
           }
           case "get": {
@@ -136,7 +119,7 @@ export function CacheOpsConsole() {
           case "del": {
             const { data } = await api.del(parsed.key);
             pushLog({ command, ok: true, summary: `${data.key} deleted=${data.deleted}`, payload: data as unknown as JsonValue });
-            pushToast(data.deleted ? "ok" : "warn", `DEL ${data.key}`, data.deleted ? "tombstone written" : "no live entry");
+            pushToast?.(data.deleted ? "ok" : "warn", `DEL ${data.key}`, data.deleted ? "tombstone written" : "no live entry");
             break;
           }
           case "exists": {
@@ -163,25 +146,24 @@ export function CacheOpsConsole() {
           case "cas": {
             const { data } = await api.cas(parsed.req);
             pushLog({ command, ok: true, summary: `${data.key} swapped (evicted ${data.evicted})`, payload: data as unknown as JsonValue });
-            pushToast("ok", `CAS ${data.key}`, "compare matched");
+            pushToast?.("ok", `CAS ${data.key}`, "compare matched");
             break;
           }
           case "flush": {
             const { data } = await api.flush();
             pushLog({ command, ok: true, summary: `flushed ${data.flushed} keys, freed ${data.freed_bytes}B`, payload: data as unknown as JsonValue });
-            pushToast("warn", "FLUSH", `${data.flushed} keys removed`);
+            pushToast?.("warn", "FLUSH", `${data.flushed} keys removed`);
             break;
           }
         }
         await refreshKeys();
-        if (selected) await loadEntry(selected);
       } catch (err) {
         const summary =
           err instanceof ApiClientError
             ? `HTTP ${err.status} ${err.code}: ${err.message}`
             : "network failure — backend unreachable";
         pushLog({ command, ok: false, status: err instanceof ApiClientError ? err.status : undefined, summary });
-        pushToast(
+        pushToast?.(
           "error",
           err instanceof ApiClientError ? err.message : "backend unreachable",
           err instanceof ApiClientError ? `${err.code} · req ${err.requestId}` : undefined,
@@ -193,7 +175,7 @@ export function CacheOpsConsole() {
         setBusy(false);
       }
     },
-    [pushLog, pushToast, refreshKeys, loadEntry, selected],
+    [pushLog, pushToast, refreshKeys],
   );
 
   return (
@@ -283,11 +265,6 @@ export function CacheOpsConsole() {
         />
       </div>
 
-      <div className="pointer-events-none fixed right-3 top-3 z-50 flex w-72 flex-col gap-2">
-        {toasts.map((t) => (
-          <Toast key={t.id} id={t.id} tone={t.tone} message={t.message} detail={t.detail} onDismiss={dismissToast} />
-        ))}
-      </div>
     </div>
   );
 }

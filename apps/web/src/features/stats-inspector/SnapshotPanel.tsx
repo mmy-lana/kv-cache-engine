@@ -1,7 +1,8 @@
 /** Snapshot panel — save/load/list with degraded "persistence disabled" mode
  * (specs/04 §3). The auto-interval toggle is local UI state only: the server
  * interval is env-driven (SNAPSHOT_AUTO_INTERVAL_SECS). */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { SnapshotSummary } from "@kv-cache-engine/shared";
 import { api, ApiClientError } from "../../lib/api";
 import { Button } from "../../components/ui/Button";
@@ -16,33 +17,28 @@ function relTime(ms: number): string {
 }
 
 export function SnapshotPanel({ pushToast }: { pushToast: (tone: "ok" | "error" | "warn", msg: string, detail?: string) => void }) {
-  const [enabled, setEnabled] = useState<boolean | null>(null);
-  const [list, setList] = useState<SnapshotSummary[]>([]);
   const [busy, setBusy] = useState(false);
   const [confirmLoad, setConfirmLoad] = useState<string | null>(null);
   const [autoToggle, setAutoToggle] = useState(false);
   const [nameInput, setNameInput] = useState("");
 
-  const refresh = useCallback(async () => {
-    try {
-      const health = await api.health();
-      setEnabled(health.data.persistence_enabled);
-      if (health.data.persistence_enabled) {
-        const { data } = await api.snapshotList();
-        setList(data);
-      }
-    } catch (err) {
-      pushToast(
-        "error",
-        err instanceof ApiClientError ? err.message : "backend unreachable",
-        err instanceof ApiClientError ? `req ${err.requestId}` : undefined,
-      );
-    }
-  }, [pushToast]);
+  const queryClient = useQueryClient();
+  const healthQuery = useQuery({
+    queryKey: ["health"],
+    queryFn: async () => (await api.health()).data,
+  });
+  const enabled = healthQuery.data?.persistence_enabled ?? null;
+  const listQuery = useQuery({
+    queryKey: ["snapshots"],
+    queryFn: async () => (await api.snapshotList()).data,
+    enabled: enabled === true,
+  });
+  const list: SnapshotSummary[] = listQuery.data ?? [];
 
-  useEffect(() => {
-    refresh();
-  }, [refresh]);
+  const refresh = useCallback(async () => {
+    await queryClient.invalidateQueries({ queryKey: ["snapshots"] });
+    await queryClient.invalidateQueries({ queryKey: ["health"] });
+  }, [queryClient]);
 
   const save = useCallback(async () => {
     setBusy(true);

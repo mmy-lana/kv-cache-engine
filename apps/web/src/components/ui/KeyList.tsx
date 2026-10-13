@@ -61,13 +61,13 @@ export function KeyList({
           {valid ? `${visible.length}/${keys.length}` : "bad glob"}
         </span>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto" role="listbox" aria-label="cache keys">
-        {loading ? (
-          <Spinner label="loading keys" />
-        ) : visible.length === 0 ? (
-          (emptyState ?? <EmptyState icon="◻" title="no keys" hint="SET a key from the terminal below" />)
-        ) : (
-          visible.map((k) => {
+      {loading ? (
+        <Spinner label="loading keys" />
+      ) : visible.length === 0 ? (
+        (emptyState ?? <EmptyState icon="◻" title="no keys" hint="SET a key from the terminal below" />)
+      ) : (
+        <div className="min-h-0 flex-1 overflow-y-auto" role="listbox" aria-label="cache keys">
+          {visible.map((k) => {
             const selected = k.key === selectedKey;
             return (
               <div
@@ -107,9 +107,9 @@ export function KeyList({
                 </span>
               </div>
             );
-          })
-        )}
-      </div>
+          })}
+        </div>
+      )}
     </div>
   );
 }

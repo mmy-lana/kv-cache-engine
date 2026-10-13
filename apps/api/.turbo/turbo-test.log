@@ -1,91 +1,149 @@
 $ bash scripts/test.sh
     Updating crates.io index
  Downloading crates ...
+  Downloaded thread_local v1.1.10
+  Downloaded thiserror-impl v2.0.21
   Downloaded atomic-waker v1.1.2
-  Downloaded matchers v0.2.0
+  Downloaded rand_pcg v0.10.2
+  Downloaded sync_wrapper v1.0.2
+  Downloaded thiserror v2.0.21
+  Downloaded tower-service v0.3.3
+  Downloaded tracing-serde v0.2.0
+  Downloaded utf8_iter v1.0.4
+  Downloaded tokio-macros v2.7.2
+  Downloaded version_check v0.9.5
+  Downloaded zerofrom v0.1.8
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded tower-layer v0.3.3
+  Downloaded want v0.3.2
+  Downloaded yoke-derive v0.8.4
+  Downloaded synstructure v0.14.0
+  Downloaded tinystr v0.8.4
+  Downloaded untrusted v0.9.0
+  Downloaded try-lock v0.2.5
+  Downloaded zerovec-derive v0.11.6
+  Downloaded zeroize v1.9.1
+  Downloaded tracing-log v0.2.0
+  Downloaded zmij v1.0.23
+  Downloaded unicode-ident v1.0.27
+  Downloaded tracing-attributes v0.1.31
+  Downloaded writeable v0.6.4
+  Downloaded yoke v0.8.3
+  Downloaded tokio-rustls v0.26.6
+  Downloaded tinyvec v1.13.3
+  Downloaded uuid v1.28.0
+  Downloaded cfg_aliases v0.2.2
+  Downloaded tracing-core v0.1.36
+  Downloaded url v2.5.8
+  Downloaded zerotrie v0.2.5
+  Downloaded tower v0.5.3
+  Downloaded tower-http v0.6.11
+  Downloaded zerovec v0.11.8
+  Downloaded tracing-subscriber v0.3.23
+  Downloaded webpki-roots v1.0.9
   Downloaded cfg-if v1.0.5
+  Downloaded vcpkg v0.2.15
+  Downloaded syn v3.0.9
+  Downloaded syn v2.0.119
+  Downloaded zerocopy v0.8.62
+  Downloaded tracing v0.1.44
+  Downloaded tokio v1.53.2
   Downloaded errno v0.3.14
   Downloaded futures-core v0.3.34
-  Downloaded futures-task v0.3.34
-  Downloaded http-body v1.1.0
-  Downloaded bitflags v2.13.2
+  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded form_urlencoded v1.2.2
   Downloaded axum-core v0.5.6
-  Downloaded lazy_static v1.5.1
-  Downloaded percent-encoding v2.3.2
+  Downloaded futures-task v0.3.34
   Downloaded httpdate v1.0.3
   Downloaded itoa v1.0.18
-  Downloaded tokio-macros v2.7.2
   Downloaded scopeguard v1.2.0
-  Downloaded thread_local v1.1.10
-  Downloaded tracing-serde v0.2.0
-  Downloaded sync_wrapper v1.0.2
-  Downloaded tower-layer v0.3.3
-  Downloaded tower-service v0.3.3
+  Downloaded lru-slab v0.1.3
   Downloaded mime v0.3.17
+  Downloaded find-msvc-tools v0.1.14
+  Downloaded fallible-iterator v0.3.0
+  Downloaded http-body v1.1.0
+  Downloaded lazy_static v1.5.1
+  Downloaded subtle v2.6.1
+  Downloaded matchers v0.2.0
+  Downloaded percent-encoding v2.3.2
+  Downloaded ahash v0.8.12
   Downloaded serde_urlencoded v0.7.1
-  Downloaded http-body-util v0.1.5
-  Downloaded axum-macros v0.5.1
-  Downloaded thiserror-impl v2.0.21
+  Downloaded idna_adapter v1.2.2
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded potential_utf v0.1.6
+  Downloaded rustc-hash v2.1.3
+  Downloaded ipnet v2.12.2
+  Downloaded displaydoc v0.2.7
   Downloaded lock_api v0.4.14
-  Downloaded zmij v1.0.23
+  Downloaded rand_core v0.10.1
   Downloaded pin-project-lite v0.2.17
+  Downloaded http-body-util v0.1.5
+  Downloaded hyper-rustls v0.27.10
+  Downloaded getrandom v0.2.17
+  Downloaded smallvec v1.16.3
+  Downloaded chacha20 v0.10.2
+  Downloaded futures-channel v0.3.34
+  Downloaded hashlink v0.9.1
+  Downloaded httparse v1.10.1
+  Downloaded litemap v0.8.3
+  Downloaded slab v0.4.12
+  Downloaded axum-macros v0.5.1
+  Downloaded pkg-config v0.3.34
   Downloaded serde_path_to_error v0.1.20
   Downloaded signal-hook-registry v1.4.8
-  Downloaded form_urlencoded v1.2.2
-  Downloaded tracing-log v0.2.0
-  Downloaded httparse v1.10.1
-  Downloaded slab v0.4.12
-  Downloaded proc-macro2 v1.0.107
-  Downloaded once_cell v1.21.4
-  Downloaded thiserror v2.0.21
-  Downloaded nu-ansi-term v0.50.3
   Downloaded matchit v0.8.4
   Downloaded parking_lot_core v0.9.12
-  Downloaded smallvec v1.16.3
-  Downloaded unicode-ident v1.0.27
+  Downloaded nu-ansi-term v0.50.3
+  Downloaded once_cell v1.21.4
+  Downloaded bitflags v2.13.2
+  Downloaded shlex v2.0.1
+  Downloaded quinn-udp v0.5.16
   Downloaded quote v1.0.47
-  Downloaded tracing-attributes v0.1.31
+  Downloaded log v0.4.34
+  Downloaded proc-macro2 v1.0.107
+  Downloaded rustls-pki-types v1.15.1
+  Downloaded base64 v0.22.1
+  Downloaded icu_locale_core v2.3.0
   Downloaded bytes v1.12.1
-  Downloaded ryu v1.0.23
-  Downloaded serde_core v1.0.229
+  Downloaded getrandom v0.4.3
+  Downloaded icu_provider v2.3.1
   Downloaded sharded-slab v0.1.7
-  Downloaded tracing-core v0.1.36
-  Downloaded serde_derive v1.0.229
   Downloaded socket2 v0.6.5
   Downloaded parking_lot v0.12.5
-  Downloaded getrandom v0.4.3
-  Downloaded uuid v1.28.0
-  Downloaded log v0.4.34
+  Downloaded serde_derive v1.0.229
+  Downloaded ryu v1.0.23
+  Downloaded icu_normalizer_data v2.3.0
+  Downloaded serde_core v1.0.229
+  Downloaded base64 v0.23.1
+  Downloaded quinn v0.11.12
+  Downloaded rustls-webpki v0.103.15
+  Downloaded icu_properties v2.3.0
   Downloaded serde v1.0.229
-  Downloaded http v1.5.0
-  Downloaded memchr v2.8.3
+  Downloaded icu_collections v2.3.0
   Downloaded mio v1.2.4
-  Downloaded tower v0.5.3
-  Downloaded hyper-util v0.1.21
-  Downloaded axum v0.8.9
-  Downloaded serde_json v1.0.154
-  Downloaded futures-util v0.3.34
-  Downloaded tower-http v0.6.11
+  Downloaded rand v0.10.3
+  Downloaded cc v1.8.0
+  Downloaded rusqlite v0.32.1
+  Downloaded http v1.5.0
+  Downloaded hashbrown v0.14.5
+  Downloaded memchr v2.8.3
+  Downloaded idna v1.1.0
+  Downloaded icu_properties_data v2.3.0
   Downloaded aho-corasick v1.1.5
+  Downloaded axum v0.8.9
+  Downloaded reqwest v0.12.28
+  Downloaded serde_json v1.0.154
+  Downloaded hyper-util v0.1.21
+  Downloaded futures-util v0.3.34
   Downloaded hyper v1.12.0
-  Downloaded tracing-subscriber v0.3.23
-  Downloaded syn v2.0.119
-  Downloaded syn v3.0.9
+  Downloaded quinn-proto v0.11.19
   Downloaded regex-syntax v0.8.11
-  Downloaded tracing v0.1.44
+  Downloaded rustls v0.23.45
+  Downloaded icu_normalizer v2.3.0
   Downloaded regex-automata v0.4.18
   Downloaded libc v0.2.190
-  Downloaded tokio v1.53.2
-warning: function `CacheMap_is_expired` should have a snake case name
-   --> src/api/routes.rs:174:4
-    |
-174 | fn CacheMap_is_expired(e: &Entry, now: i64) -> bool {
-    |    ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `cache_map_is_expired`
-    |
-    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
-
-warning: `kv-cache-engine` (lib) generated 1 warning
-warning: `kv-cache-engine` (lib test) generated 1 warning (1 duplicate)
+  Downloaded ring v0.17.14
+  Downloaded libsqlite3-sys v0.30.1
    Compiling kv-cache-engine v0.1.0 (/src)
 warning: variable does not need to be mutable
   --> tests/lru_property.rs:86:9
@@ -106,72 +164,83 @@ warning: unused variable: `rng`
    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
 
 warning: `kv-cache-engine` (test "lru_property") generated 2 warnings (run `cargo fix --test "lru_property" -p kv-cache-engine` to apply 2 suggestions)
-    Finished `release` profile [optimized] target(s) in 23.13s
-     Running unittests src/lib.rs (target/release/deps/kv_cache_engine-6a5ca41ea5531feb)
+    Finished `release` profile [optimized] target(s) in 40.69s
+     Running unittests src/lib.rs (target/release/deps/kv_cache_engine-806f55d53153d2b0)
 
 running 12 tests
 test api::middleware_ext::tests::constant_time_eq ... ok
 test api::middleware_ext::tests::mutating_route_detection ... ok
 test engine::tests::expired_entries_never_served ... ok
-test api::middleware_ext::tests::token_bucket_refills_and_trips ... ok
 test engine::tests::expired_first_eviction ... ok
 test engine::tests::insert_get_and_hit_count ... ok
 test engine::tests::lru_eviction_order ... ok
 test engine::tests::overwrite_resets_hit_count_and_created_at ... ok
-test engine::tests::prune_expired_removes_all ... ok
-test engine::tests::unadmittable_value_rejected ... ok
+test api::middleware_ext::tests::token_bucket_refills_and_trips ... ok
 test meta::tests::iso8601_known_values ... ok
+test engine::tests::unadmittable_value_rejected ... ok
+test engine::tests::prune_expired_removes_all ... ok
 test sweeper::tests::sweeper_removes_expired_entry_and_counts_metric ... ok
 
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
 
-     Running unittests src/main.rs (target/release/deps/kv_cache_engine-d1439058d492dce4)
+     Running unittests src/main.rs (target/release/deps/kv_cache_engine-7478b4e28f6b00c5)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/cache_ops_e2e.rs (target/release/deps/cache_ops_e2e-2efd2ce596e89483)
+     Running tests/cache_ops_e2e.rs (target/release/deps/cache_ops_e2e-18feab082ebf621c)
 
 running 12 tests
-test only_if_absent_conflict_carries_current_value ... ok
-test delete_tombstone_is_idempotent ... ok
 test lru_eviction_returns_evicted_count ... ok
-test admin_token_gates_mutations ... ok
-test set_get_hit_count_and_ttl_lifecycle ... ok
-test cas_success_preserves_hit_count_and_conflict_reports_value ... ok
-test keys_glob_limit_cursor ... ok
-test health_envelope_shape ... ok
 test flush_clears_everything ... ok
+test cas_success_preserves_hit_count_and_conflict_reports_value ... ok
+test only_if_absent_conflict_carries_current_value ... ok
+test health_envelope_shape ... ok
+test keys_glob_limit_cursor ... ok
+test admin_token_gates_mutations ... ok
+test delete_tombstone_is_idempotent ... ok
+test set_get_hit_count_and_ttl_lifecycle ... ok
 test validation_and_oversize_errors ... ok
 test ttl_expiry_round_trip ... ok
 test exit_criterion_full_round_trip ... ok
 
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.11s
 
-     Running tests/dto_conformance.rs (target/release/deps/dto_conformance-4c2e857d62e3c9a9)
+     Running tests/dto_conformance.rs (target/release/deps/dto_conformance-c8ad68daf6ed2324)
 
 running 10 tests
-test error_codes_serialize_snake_case ... ok
-test health_result_matches_fixture ... ok
 test envelope_shape_matches_fixtures ... ok
-test key_list_dto_matches_fixture ... ok
-test entry_dto_matches_fixture ... ok
-test request_dtos_round_trip_through_fixture ... ok
-test result_dtos_match_fixtures ... ok
 test entry_dto_omits_absent_expiry ... ok
+test error_codes_serialize_snake_case ... ok
+test entry_dto_matches_fixture ... ok
+test health_result_matches_fixture ... ok
+test request_dtos_round_trip_through_fixture ... ok
+test key_list_dto_matches_fixture ... ok
+test result_dtos_match_fixtures ... ok
 test snapshot_dtos_match_fixtures ... ok
 test stats_dto_matches_fixture ... ok
 
 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/lru_property.rs (target/release/deps/lru_property-da45a3c66cf00356)
+     Running tests/lru_property.rs (target/release/deps/lru_property-1a593b0c1bb267be)
 
 running 2 tests
 test property_expired_first_eviction ... ok
 test property_lru_recency_matches_touch_order ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/stats_snapshots.rs (target/release/deps/stats_snapshots-79553477b74ca805)
+
+running 5 tests
+test snapshot_endpoints_503_when_unconfigured ... ok
+test load_preserves_lifetime_counters ... ok
+test stats_reflect_scripted_traffic_exactly ... ok
+test snapshot_round_trip_restores_equal_map ... ok
+test stats_live_count_excludes_expired_via_sweeper ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.60s
 
    Doc-tests kv_cache_engine
 

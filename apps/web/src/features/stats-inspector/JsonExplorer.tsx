@@ -1,8 +1,10 @@
 /** JSON Tree Explorer — full-page key inspector with metadata header and
  * value diff highlight between refreshes (specs/04 §2). */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import type { EntryDto, KeyInfoDto, JsonValue } from "@kv-cache-engine/shared";
-import { api, ApiClientError } from "../../lib/api";
+import { api } from "../../lib/api";
 import { useNow } from "../../lib/clock";
 import { KeyList } from "../../components/ui/KeyList";
 import { JsonTree } from "../../components/ui/JsonTree";
@@ -12,10 +14,12 @@ import { Badge, EmptyState } from "../../components/ui/Atoms";
 export function JsonExplorer() {
   const [keys, setKeys] = useState<KeyInfoDto[]>([]);
   const [filter, setFilter] = useState("*");
-  const [selected, setSelected] = useState<string | null>(null);
-  const [entry, setEntry] = useState<EntryDto | null>(null);
-  const [prevValue, setPrevValue] = useState<JsonValue | null>(null);
-  const [gone, setGone] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selected = searchParams.get("key");
+  const setSelected = useCallback(
+    (key: string | null) => setSearchParams(key ? { key } : {}, { replace: true }),
+    [setSearchParams],
+  );
   const [highlightPath, setHighlightPath] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const now = useNow();
@@ -33,26 +37,20 @@ export function JsonExplorer() {
     };
   }, []);
 
-  const loadEntry = useCallback(async (key: string) => {
-    try {
-      const { data } = await api.get(key);
-      setEntry((prev) => {
-        if (prev) setPrevValue(prev.value);
-        return data;
-      });
-      setGone(false);
-    } catch (err) {
-      if (err instanceof ApiClientError && err.code === "not_found") {
-        setEntry(null);
-        setPrevValue(null);
-        setGone(true);
-      }
-    }
-  }, []);
-
+  const entryQuery = useQuery({
+    queryKey: ["entry", selected],
+    queryFn: async () => (await api.get(selected!)).data,
+    enabled: selected != null,
+    refetchInterval: 1000,
+    retry: false,
+  });
+  const entry: EntryDto | null = entryQuery.data ?? null;
+  const gone = selected != null && entryQuery.isError;
+  const prevRef = useRef<JsonValue | null>(null);
   useEffect(() => {
-    if (selected) loadEntry(selected);
-  }, [selected, loadEntry, now]);
+    if (entryQuery.data) prevRef.current = entryQuery.data.value;
+  }, [entryQuery.data]);
+  const prevValue: JsonValue | null = prevRef.current;
 
   const copyPath = useCallback((path: string) => {
     navigator.clipboard?.writeText(path).catch(() => {});
