@@ -1,0 +1,15 @@
+$ vitest run
+
+ RUN  v5.0.4 /Users/hikari/lana/fullstack-learning-2026/kv-cache-engine/apps/web
+
+ ✓ src/components/ui/__tests__/Button.test.tsx (4 tests) 44ms
+ ✓ src/components/ui/__tests__/TerminalInput.test.tsx (4 tests) 54ms
+ ✓ src/components/ui/__tests__/KeyList.test.tsx (5 tests) 67ms
+ ✓ src/components/ui/__tests__/Atoms.test.tsx (8 tests) 153ms
+ ✓ src/components/ui/__tests__/JsonTree.test.tsx (6 tests) 204ms
+
+ Test Files  5 passed (5)
+      Tests  27 passed (27)
+   Start at  18:40:43
+   Duration  2.27s (environment 75%, setup 13%, transform 6%, tests 6%, worker 1%)
+

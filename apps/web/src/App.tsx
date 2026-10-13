@@ -1,17 +1,41 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { api, ApiClientError, NetworkError } from "./lib/api";
+import { useNow } from "./lib/clock";
+import { Panel } from "./components/ui/Panel";
+import { Badge, EmptyState, Spinner } from "./components/ui/Atoms";
+import { Button } from "./components/ui/Button";
+import { StatChip } from "./components/ui/StatChip";
+import { KeyList } from "./components/ui/KeyList";
+import { JsonTree } from "./components/ui/JsonTree";
+import { Toast } from "./components/ui/Toast";
+import type { KeyInfoDto, JsonValue } from "@kv-cache-engine/shared";
 
 type HealthState =
   | { kind: "loading" }
   | { kind: "online"; uptimeMs: number; version: string }
   | { kind: "offline"; message: string };
 
-/**
- * Task 1 smoke route: proves the SPA boots, the typed envelope client works,
- * and the /api proxy reaches the Rust backend.
- */
+const DEMO_KEYS: KeyInfoDto[] = [
+  { key: "user:42", expires_at: null, created_at: 0, size_bytes: 60 },
+  { key: "user:43", expires_at: Date.now() + 8000, created_at: 0, size_bytes: 22 },
+  { key: "sess:token", expires_at: Date.now() + 90_000, created_at: 0, size_bytes: 48 },
+];
+
+const DEMO_JSON: JsonValue = {
+  user: {
+    id: 42,
+    tags: ["a", "b"],
+    profile: { name: "ada", active: true, avatar: null },
+  },
+};
+
+/** Task 1/2 baseline route: backend liveness + design-system gallery. */
 export default function App() {
   const [health, setHealth] = useState<HealthState>({ kind: "loading" });
+  const [selected, setSelected] = useState<string | null>("user:42");
+  const [filter, setFilter] = useState("*");
+  const now = useNow();
+  const spark = useMemo(() => [0.4, 0.5, 0.48, 0.62, 0.58, 0.7, 0.82], []);
 
   useEffect(() => {
     let alive = true;
@@ -36,44 +60,57 @@ export default function App() {
   }, []);
 
   return (
-    <main
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: 12,
-        padding: "max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 24px max(24px, env(safe-area-inset-left))",
-        maxWidth: 960,
-        margin: "0 auto",
-      }}
-    >
-      <h1 style={{ margin: 0, fontSize: 28, textShadow: "0 0 12px rgba(51,255,153,0.4)" }}>
-        kv-cache-engine
-      </h1>
-      <p style={{ margin: 0, color: "var(--color-phosphor-dim)" }}>
-        single-node in-memory KV cache · terminal console
-      </p>
-      <section
-        aria-label="backend connection status"
-        style={{
-          border: "1px solid var(--color-term-border)",
-          background: "var(--color-term-panel)",
-          padding: 16,
-          borderRadius: 8,
-        }}
-      >
-        {health.kind === "loading" && <span>pinging /api/health…</span>}
+    <main className="mx-auto flex max-w-[1600px] flex-col gap-3 p-3 max-[430px]:p-2" style={{ paddingTop: "max(12px, env(safe-area-inset-top))" }}>
+      <h1 className="glow-green font-mono text-xl text-[var(--color-phosphor)]">kv-cache-engine</h1>
+      <div aria-live="polite">
+        {health.kind === "loading" && <Spinner label="pinging /api/health" />}
         {health.kind === "online" && (
-          <span>
-            <span style={{ color: "var(--color-phosphor)" }}>● ONLINE</span>{" "}
-            <span style={{ color: "var(--color-cyan-glow)" }}>
-              v{health.version} · uptime {health.uptimeMs}ms
-            </span>
-          </span>
+          <Badge tone="green">● ONLINE v{health.version} · uptime {health.uptimeMs}ms</Badge>
         )}
-        {health.kind === "offline" && (
-          <span style={{ color: "var(--color-danger)" }}>○ OFFLINE — {health.message}</span>
-        )}
-      </section>
+        {health.kind === "offline" && <Badge tone="red">○ OFFLINE — {health.message}</Badge>}
+      </div>
+
+      <div className="grid grid-cols-2 gap-2 min-[768px]:grid-cols-4">
+        <StatChip label="HIT RATIO" value="82.5" unit="%" sparkline={spark} accent="phosphor" />
+        <StatChip label="KEYS" value={3} unit="live" accent="cyan" />
+        <StatChip label="BYTES" value="130" unit="B" accent="amber" />
+        <StatChip label="EVICTIONS" value={0} accent="phosphor" trend={0} />
+      </div>
+
+      <div className="grid min-h-[420px] grid-cols-1 gap-3 min-[768px]:grid-cols-[280px_1fr]">
+        <Panel title="KEY INDEX" scrollable>
+          <KeyList
+            keys={DEMO_KEYS}
+            selectedKey={selected}
+            onSelect={setSelected}
+            nowMs={now}
+            filter={filter}
+            onFilterChange={setFilter}
+          />
+        </Panel>
+        <Panel title="VALUE EXPLORER" scrollable tone="focused">
+          <JsonTree data={DEMO_JSON} onCopyPath={() => {}} />
+        </Panel>
+      </div>
+
+      <Panel title="CONTROLS">
+        <div className="flex flex-wrap items-center gap-2 p-2">
+          <Button variant="primary">SAVE SNAP</Button>
+          <Button variant="cyan">LOAD SNAP</Button>
+          <Button variant="danger">FLUSH</Button>
+          <Button variant="ghost" loading>
+            SWEEPING
+          </Button>
+          <EmptyState icon="◻" title="persistence disabled" hint="configure TURSO_DATABASE_URL to enable snapshots" />
+          <Toast
+            id="demo"
+            tone="error"
+            message="value mismatch for key user:42"
+            detail="expected {id:41}, found {id:42}"
+            onDismiss={() => {}}
+          />
+        </div>
+      </Panel>
     </main>
   );
 }

@@ -1,99 +1,99 @@
 $ bash scripts/test.sh
     Updating crates.io index
  Downloading crates ...
-  Downloaded axum-core v0.5.6
-  Downloaded aho-corasick v1.1.5
-  Downloaded atomic-waker v1.1.2
   Downloaded errno v0.3.14
-  Downloaded futures-task v0.3.34
+  Downloaded http-body v1.1.0
   Downloaded httpdate v1.0.3
-  Downloaded cfg-if v1.0.5
+  Downloaded atomic-waker v1.1.2
   Downloaded form_urlencoded v1.2.2
   Downloaded itoa v1.0.18
+  Downloaded cfg-if v1.0.5
   Downloaded futures-core v0.3.34
-  Downloaded http-body v1.1.0
-  Downloaded matchers v0.2.0
-  Downloaded percent-encoding v2.3.2
-  Downloaded lazy_static v1.5.1
+  Downloaded futures-task v0.3.34
   Downloaded serde_urlencoded v0.7.1
-  Downloaded scopeguard v1.2.0
-  Downloaded tower-service v0.3.3
-  Downloaded sync_wrapper v1.0.2
-  Downloaded tokio-macros v2.7.2
-  Downloaded tower-layer v0.3.3
-  Downloaded mime v0.3.17
-  Downloaded lock_api v0.4.14
-  Downloaded http-body-util v0.1.5
-  Downloaded nu-ansi-term v0.50.3
-  Downloaded serde_path_to_error v0.1.20
-  Downloaded tracing-serde v0.2.0
-  Downloaded quote v1.0.47
   Downloaded thread_local v1.1.10
-  Downloaded zmij v1.0.23
-  Downloaded signal-hook-registry v1.4.8
+  Downloaded tracing-serde v0.2.0
+  Downloaded tower-layer v0.3.3
+  Downloaded matchers v0.2.0
+  Downloaded lazy_static v1.5.1
+  Downloaded sync_wrapper v1.0.2
+  Downloaded mime v0.3.17
+  Downloaded tower-service v0.3.3
+  Downloaded tokio-macros v2.7.2
+  Downloaded percent-encoding v2.3.2
+  Downloaded scopeguard v1.2.0
+  Downloaded http-body-util v0.1.5
+  Downloaded axum-core v0.5.6
+  Downloaded nu-ansi-term v0.50.3
   Downloaded thiserror-impl v2.0.21
+  Downloaded thiserror v2.0.21
+  Downloaded zmij v1.0.23
+  Downloaded pin-project-lite v0.2.17
+  Downloaded signal-hook-registry v1.4.8
+  Downloaded slab v0.4.12
   Downloaded tracing-log v0.2.0
   Downloaded axum-macros v0.5.1
+  Downloaded httparse v1.10.1
+  Downloaded quote v1.0.47
+  Downloaded serde_path_to_error v0.1.20
+  Downloaded lock_api v0.4.14
   Downloaded matchit v0.8.4
-  Downloaded once_cell v1.21.4
-  Downloaded pin-project-lite v0.2.17
-  Downloaded unicode-ident v1.0.27
-  Downloaded parking_lot v0.12.5
-  Downloaded thiserror v2.0.21
-  Downloaded tracing-attributes v0.1.31
+  Downloaded parking_lot_core v0.9.12
   Downloaded smallvec v1.16.3
+  Downloaded tracing-attributes v0.1.31
+  Downloaded unicode-ident v1.0.27
+  Downloaded once_cell v1.21.4
+  Downloaded serde_core v1.0.229
+  Downloaded serde_derive v1.0.229
+  Downloaded tracing-core v0.1.36
   Downloaded bitflags v2.13.2
-  Downloaded slab v0.4.12
+  Downloaded bytes v1.12.1
   Downloaded getrandom v0.4.3
   Downloaded log v0.4.34
-  Downloaded parking_lot_core v0.9.12
-  Downloaded serde_derive v1.0.229
-  Downloaded sharded-slab v0.1.7
-  Downloaded tracing-core v0.1.36
-  Downloaded httparse v1.10.1
-  Downloaded ryu v1.0.23
+  Downloaded parking_lot v0.12.5
   Downloaded socket2 v0.6.5
-  Downloaded bytes v1.12.1
   Downloaded proc-macro2 v1.0.107
-  Downloaded serde_core v1.0.229
-  Downloaded uuid v1.28.0
+  Downloaded sharded-slab v0.1.7
+  Downloaded ryu v1.0.23
   Downloaded serde v1.0.229
+  Downloaded uuid v1.28.0
+  Downloaded http v1.5.0
   Downloaded memchr v2.8.3
   Downloaded mio v1.2.4
-  Downloaded tower v0.5.3
-  Downloaded http v1.5.0
   Downloaded hyper-util v0.1.21
+  Downloaded tower v0.5.3
+  Downloaded serde_json v1.0.154
   Downloaded tower-http v0.6.11
+  Downloaded axum v0.8.9
+  Downloaded aho-corasick v1.1.5
   Downloaded futures-util v0.3.34
   Downloaded hyper v1.12.0
-  Downloaded serde_json v1.0.154
-  Downloaded axum v0.8.9
   Downloaded tracing-subscriber v0.3.23
   Downloaded syn v2.0.119
   Downloaded syn v3.0.9
   Downloaded regex-syntax v0.8.11
   Downloaded tracing v0.1.44
   Downloaded regex-automata v0.4.18
-  Downloaded tokio v1.53.2
   Downloaded libc v0.2.190
-    Finished `release` profile [optimized] target(s) in 15.25s
+  Downloaded tokio v1.53.2
+    Finished `release` profile [optimized] target(s) in 13.57s
      Running unittests src/lib.rs (target/release/deps/kv_cache_engine-6a5ca41ea5531feb)
 
 running 12 tests
 test api::middleware_ext::tests::constant_time_eq ... ok
 test api::middleware_ext::tests::mutating_route_detection ... ok
-test engine::tests::expired_entries_never_served ... ok
 test engine::tests::expired_first_eviction ... ok
-test api::middleware_ext::tests::token_bucket_refills_and_trips ... ok
+test engine::tests::expired_entries_never_served ... ok
 test engine::tests::insert_get_and_hit_count ... ok
 test engine::tests::lru_eviction_order ... ok
+test api::middleware_ext::tests::token_bucket_refills_and_trips ... ok
 test engine::tests::overwrite_resets_hit_count_and_created_at ... ok
 test engine::tests::prune_expired_removes_all ... ok
 test engine::tests::unadmittable_value_rejected ... ok
 test meta::tests::iso8601_known_values ... ok
 test sweeper::tests::sweeper_removes_expired_entry_and_counts_metric ... ok
 
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
 
      Running unittests src/main.rs (target/release/deps/kv_cache_engine-d1439058d492dce4)
 
@@ -104,13 +104,13 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/dto_conformance.rs (target/release/deps/dto_conformance-4c2e857d62e3c9a9)
 
 running 10 tests
+test envelope_shape_matches_fixtures ... ok
 test entry_dto_matches_fixture ... ok
 test entry_dto_omits_absent_expiry ... ok
 test error_codes_serialize_snake_case ... ok
-test envelope_shape_matches_fixtures ... ok
 test health_result_matches_fixture ... ok
-test key_list_dto_matches_fixture ... ok
 test request_dtos_round_trip_through_fixture ... ok
+test key_list_dto_matches_fixture ... ok
 test result_dtos_match_fixtures ... ok
 test snapshot_dtos_match_fixtures ... ok
 test stats_dto_matches_fixture ... ok

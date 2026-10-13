@@ -14,10 +14,10 @@ Legend: `[ ]` open · `[x]` done. Tasks are sequential; each task ends with a ve
 - [ ] **Exit criterion**: `pnpm turbo build test` green; `curl http://localhost:8111/api/health` and `curl http://localhost:5111` both succeed; envelope shape matches shared fixtures.
 
 ### Task 2 — Design System Primitives & Atomic UI
-- [ ] Tailwind v4 `@theme` tokens: terminal dark palette, phosphor green/cyan accents, monospace stack, glow/scanline utilities (per specs/02).
-- [ ] Atomic components with typed props + stories/tests: `Button`, `TerminalInput`, `KeyList`, `JsonTree`, `StatChip`, `Toast`, `Badge`, `Panel`, `Spinner`, `EmptyState`.
-- [ ] JsonTree: recursive renderer for arbitrary JSON with expand/collapse, type-colored leaves, copy-path, keyboard navigation (arrows/enter/space), virtualization beyond 500 visible nodes.
-- [ ] Touch/interaction audit: all interactive elements ≥ 44×44 px hit area; visible focus rings; reduced-motion support.
+- [x] Tailwind v4 `@theme` tokens: terminal dark palette, phosphor green/cyan accents, monospace stack, glow/scanline utilities (per specs/02).
+- [x] Atomic components with typed props + stories/tests: `Button`, `TerminalInput`, `KeyList`, `JsonTree`, `StatChip`, `Toast`, `Badge`, `Panel`, `Spinner`, `EmptyState`.
+- [x] JsonTree: recursive renderer for arbitrary JSON with expand/collapse, type-colored leaves, copy-path, keyboard navigation (arrows/enter/space), virtualization beyond 500 visible nodes.
+- [x] Touch/interaction audit: all interactive elements ≥ 44×44 px hit area; visible focus rings; reduced-motion support.
 - [ ] **Exit criterion**: component test suite green; manual visual pass at 360/390/430/768/1024+ px widths; JsonTree renders a 3-level nested fixture with correct colors and collapse state.
 
 ### Task 3 — Feature Module 1 End-to-End: Cache Operations Console (Primary)

@@ -1,0 +1,147 @@
+/* Design tokens + effect utilities per specs/02 §1 — Tailwind v4 @theme. */
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces — deep terminal darks */
+  --color-bg: #05070a;
+  --color-surface: #0a0f14;
+  --color-surface-raised: #10161d;
+  --color-border: #1b2733;
+  --color-border-bright: #2a3b4d;
+
+  /* Phosphor accents */
+  --color-phosphor: #00ff9c;
+  --color-phosphor-dim: #0d8a58;
+  --color-cyan: #38e1ff;
+  --color-cyan-dim: #1a7a94;
+  --color-amber: #ffc857;
+  --color-red: #ff4f5e;
+  --color-violet: #b18cff;
+
+  /* Text */
+  --color-text: #c8e6dd;
+  --color-text-muted: #5f7a72;
+
+  /* Typography — monospace everywhere */
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-mono);
+
+  --text-micro: 0.6875rem;
+  --text-terminal: 0.8125rem;
+  --text-body: 0.9375rem;
+
+  /* Glow / scanline support */
+  --glow-phosphor: 0 0 8px rgb(0 255 156 / 0.45);
+  --glow-cyan: 0 0 8px rgb(56 225 255 / 0.45);
+  --glow-red: 0 0 8px rgb(255 79 94 / 0.5);
+  --scanline-opacity: 0.06;
+  --radius-terminal: 2px;
+
+  --animate-blink: blink 1.06s step-end infinite;
+  --animate-sweep: sweep 6s linear infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+@utility scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 2px,
+    rgb(255 255 255 / var(--scanline-opacity)) 2px 3px
+  );
+}
+
+@utility glow-green {
+  box-shadow: var(--glow-phosphor);
+  text-shadow: 0 0 1px rgb(0 255 156 / 0.4);
+}
+
+@utility glow-cyan {
+  box-shadow: var(--glow-cyan);
+  text-shadow: 0 0 1px rgb(56 225 255 / 0.4);
+}
+
+@utility glow-red {
+  box-shadow: var(--glow-red);
+  text-shadow: 0 0 1px rgb(255 79 94 / 0.4);
+}
+
+@utility crt-flicker {
+  animation: crt-flicker 120ms steps(2, end) 1;
+}
+
+@keyframes crt-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.82;
+  }
+  60% {
+    opacity: 0.92;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-terminal);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Every interactive element gets a ≥44px hit area and a visible focus ring
+     that is never removed (specs/02 §1). */
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 1px;
+    box-shadow: var(--glow-cyan);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .scanlines {
+      display: none;
+    }
+  }
+}
