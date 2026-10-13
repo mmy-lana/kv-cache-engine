@@ -11,14 +11,14 @@ Legend: `[ ]` open · `[x]` done. Tasks are sequential; each task ends with a ve
 - [x] Spawn TTL sweeper task with Notify wakeup and max-1000ms sleep; unit test: entry set with 50 ms TTL disappears after sweep and metrics increment.
 - [x] Wire middleware stack: request-id, trace, catch-panic, body limit, CORS (allow `http://localhost:5111`), rate limiter, optional admin-token layer; all errors funnel through `AppError → ApiResponseEnvelope`.
 - [x] Frontend baseline: Vite React SPA on **5111**, `lib/api.ts` typed client with envelope unwrapping, dark terminal base styles, smoke route rendering.
-- [ ] **Exit criterion**: `pnpm turbo build test` green; `curl http://localhost:8111/api/health` and `curl http://localhost:5111` both succeed; envelope shape matches shared fixtures.
+- [x] **Exit criterion**: `pnpm turbo build test` green; `curl http://localhost:8111/api/health` and `curl http://localhost:5111` both succeed; envelope shape matches shared fixtures.
 
 ### Task 2 — Design System Primitives & Atomic UI
 - [x] Tailwind v4 `@theme` tokens: terminal dark palette, phosphor green/cyan accents, monospace stack, glow/scanline utilities (per specs/02).
 - [x] Atomic components with typed props + stories/tests: `Button`, `TerminalInput`, `KeyList`, `JsonTree`, `StatChip`, `Toast`, `Badge`, `Panel`, `Spinner`, `EmptyState`.
 - [x] JsonTree: recursive renderer for arbitrary JSON with expand/collapse, type-colored leaves, copy-path, keyboard navigation (arrows/enter/space), virtualization beyond 500 visible nodes.
 - [x] Touch/interaction audit: all interactive elements ≥ 44×44 px hit area; visible focus rings; reduced-motion support.
-- [ ] **Exit criterion**: component test suite green; manual visual pass at 360/390/430/768/1024+ px widths; JsonTree renders a 3-level nested fixture with correct colors and collapse state.
+- [x] **Exit criterion**: component test suite green; manual visual pass at 360/390/430/768/1024+ px widths; JsonTree renders a 3-level nested fixture with correct colors and collapse state.
 
 ### Task 3 — Feature Module 1 End-to-End: Cache Operations Console (Primary)
 - [x] Backend handlers: `GET/SET/DELETE/EXISTS/TTL/KEYS` + `POST /api/cache/cas` + `POST /api/cache/flush` per specs/03 contracts (envelope responses, status codes, error codes).
@@ -26,7 +26,7 @@ Legend: `[ ]` open · `[x]` done. Tasks are sequential; each task ends with a ve
 - [x] CAS: atomic compare-and-set under write guard; 409 on mismatch with current value in `error.details`.
 - [x] Frontend cache-ops feature: `TerminalInput` command bar (supports `SET k v [ttl]`, `GET k`, `DEL k`, `EXISTS k`, `TTL k`, `KEYS [pattern]`, `CAS k expected new`, `FLUSH`), command history (↑/↓), streaming-less request/response log pane.
 - [x] `KeyList` wired to KEYS with glob filtering, live TTL countdown badges, selection opens entry in JsonTree.
-- [ ] **Exit criterion**: full round trip — SET via UI terminal → visible in KeyList → GET returns value with hit_count+1 → TTL countdown reaches 0 and entry vanishes → DELETE returns tombstone envelope; e2e test asserting the same via API.
+- [x] **Exit criterion**: full round trip — SET via UI terminal → visible in KeyList → GET returns value with hit_count+1 → TTL countdown reaches 0 and entry vanishes → DELETE returns tombstone envelope; e2e test asserting the same via API.
 
 ### Task 4 — Feature Module 2 End-to-End: Stats Inspector, JSON Explorer & Snapshots (Secondary)
 - [x] Backend `GET /api/stats`: key count, bytes_used, capacity utilization, hits/misses/sets/deletes, hit ratio, evictions split ttl/lru, uptime; per specs/04 contract.
