@@ -1,0 +1,8 @@
+node_modules/
+.pnpm-store/
+.cache/
+apps/api/target/
+apps/web/dist/
+apps/web/node_modules/
+**/target/
+.docker/

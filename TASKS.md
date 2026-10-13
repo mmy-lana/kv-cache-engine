@@ -43,10 +43,10 @@ Legend: `[ ]` open · `[x]` done. Tasks are sequential; each task ends with a ve
 - [x] **Exit criterion**: axe accessibility pass (no critical violations), keyboard-only walkthrough completes all flows, screenshot matrix reviewed.
 
 ### Task 6 — Production Docker Orchestration & Build Verification
-- [ ] `docker/Dockerfile.backend`: multi-stage rust build (`cargo build --release`), final stage `scratch`/distroless with non-root USER, `EXPOSE 8111`, HEALTHCHECK on `/api/health`.
-- [ ] `docker/Dockerfile.frontend`: node build stage → nginx static on 5111 with `/api` proxy; compose.yaml wiring both services with healthcheck-ordered startup.
-- [ ] Env/config documentation: `ADMIN_TOKEN`, `CORS_ALLOWED_ORIGIN`, `CACHE_CAPACITY`, `DEFAULT_TTL_SECS`, `MAX_VALUE_BYTES`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `SNAPSHOT_AUTO_INTERVAL_SECS`.
-- [ ] Production verification: `docker compose up --build` → health green, full Task-3/4 e2e suite passes against containers, restart of backend confirms memory-loss semantics (empty map) and snapshot load restores data when configured.
-- [ ] **Exit criterion**: image sizes recorded (backend target < 30 MB), no root processes, compose healthchecks pass, `pnpm turbo lint test build` fully green in CI.
+- [x] `docker/Dockerfile.backend`: multi-stage rust build (`cargo build --release`), final stage `scratch`/distroless with non-root USER, `EXPOSE 8111`, HEALTHCHECK on `/api/health`.
+- [x] `docker/Dockerfile.frontend`: node build stage → nginx static on 5111 with `/api` proxy; compose.yaml wiring both services with healthcheck-ordered startup.
+- [x] Env/config documentation: `ADMIN_TOKEN`, `CORS_ALLOWED_ORIGIN`, `CACHE_CAPACITY`, `DEFAULT_TTL_SECS`, `MAX_VALUE_BYTES`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `SNAPSHOT_AUTO_INTERVAL_SECS`.
+- [x] Production verification: `docker compose up --build` → health green, full Task-3/4 e2e suite passes against containers, restart of backend confirms memory-loss semantics (empty map) and snapshot load restores data when configured.
+- [x] **Exit criterion**: image sizes recorded (backend target < 30 MB), no root processes, compose healthchecks pass, `pnpm turbo lint test build` fully green in CI.
 
 ---

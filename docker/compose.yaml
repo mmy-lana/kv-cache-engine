@@ -1,0 +1,43 @@
+name: kv-cache-engine-prod
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "8111:8111"
+    environment:
+      PORT: "8111"
+      CORS_ALLOWED_ORIGIN: http://localhost:5111
+      CACHE_CAPACITY: "100000"
+      CACHE_MAX_BYTES: "268435456"
+      MAX_VALUE_BYTES: "1048576"
+      DEFAULT_TTL_SECS: "0"
+      # ADMIN_TOKEN: change-me
+      # TURSO_DATABASE_URL: libsql://your-db.turso.io
+      # TURSO_AUTH_TOKEN: your-token
+      # SNAPSHOT_AUTO_INTERVAL_SECS: "300"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O-", "http://127.0.0.1:8111/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 2s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "5111:5111"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O-", "http://127.0.0.1:5111/"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped

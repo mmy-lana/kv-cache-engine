@@ -1,147 +1,147 @@
 $ bash scripts/build.sh
     Updating crates.io index
  Downloading crates ...
-  Downloaded cfg-if v1.0.5
-  Downloaded errno v0.3.14
   Downloaded atomic-waker v1.1.2
-  Downloaded httpdate v1.0.3
-  Downloaded form_urlencoded v1.2.2
-  Downloaded cfg_aliases v0.2.2
-  Downloaded potential_utf v0.1.6
-  Downloaded displaydoc v0.2.7
-  Downloaded rustc-hash v2.1.3
-  Downloaded matchers v0.2.0
+  Downloaded errno v0.3.14
   Downloaded http-body v1.1.0
-  Downloaded futures-task v0.3.34
-  Downloaded futures-core v0.3.34
-  Downloaded stable_deref_trait v1.2.1
-  Downloaded tinyvec v1.13.3
-  Downloaded scopeguard v1.2.0
-  Downloaded serde_urlencoded v0.7.1
-  Downloaded mime v0.3.17
-  Downloaded thread_local v1.1.10
-  Downloaded pin-project-lite v0.2.17
+  Downloaded matchers v0.2.0
   Downloaded axum-core v0.5.6
-  Downloaded nu-ansi-term v0.50.3
-  Downloaded percent-encoding v2.3.2
-  Downloaded subtle v2.6.1
-  Downloaded litemap v0.8.3
-  Downloaded lru-slab v0.1.3
-  Downloaded fallible-iterator v0.3.0
-  Downloaded http-body-util v0.1.5
-  Downloaded idna_adapter v1.2.2
-  Downloaded lazy_static v1.5.1
-  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded axum v0.8.9
+  Downloaded mime v0.3.17
+  Downloaded scopeguard v1.2.0
+  Downloaded futures-task v0.3.34
+  Downloaded form_urlencoded v1.2.2
   Downloaded itoa v1.0.18
   Downloaded hashlink v0.9.1
+  Downloaded http-body-util v0.1.5
+  Downloaded cfg-if v1.0.5
+  Downloaded lru-slab v0.1.3
+  Downloaded percent-encoding v2.3.2
+  Downloaded rustc-hash v2.1.3
+  Downloaded futures-core v0.3.34
+  Downloaded lazy_static v1.5.1
+  Downloaded idna_adapter v1.2.2
+  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded hyper-rustls v0.27.10
+  Downloaded fallible-iterator v0.3.0
+  Downloaded shlex v2.0.1
+  Downloaded displaydoc v0.2.7
+  Downloaded slab v0.4.12
+  Downloaded cfg_aliases v0.2.2
+  Downloaded pkg-config v0.3.34
+  Downloaded quote v1.0.47
+  Downloaded lock_api v0.4.14
+  Downloaded pin-project-lite v0.2.17
+  Downloaded potential_utf v0.1.6
   Downloaded find-msvc-tools v0.1.14
+  Downloaded ipnet v2.12.2
+  Downloaded axum-macros v0.5.1
+  Downloaded once_cell v1.21.4
   Downloaded rand_pcg v0.10.2
   Downloaded signal-hook-registry v1.4.8
-  Downloaded serde_path_to_error v0.1.20
-  Downloaded slab v0.4.12
-  Downloaded chacha20 v0.10.2
-  Downloaded try-lock v0.2.5
-  Downloaded hyper-rustls v0.27.10
-  Downloaded futures-channel v0.3.34
-  Downloaded rand_core v0.10.1
-  Downloaded bitflags v2.13.2
-  Downloaded shlex v2.0.1
-  Downloaded tokio-macros v2.7.2
-  Downloaded quote v1.0.47
-  Downloaded pkg-config v0.3.34
-  Downloaded lock_api v0.4.14
-  Downloaded matchit v0.8.4
-  Downloaded untrusted v0.9.0
   Downloaded ahash v0.8.12
-  Downloaded tracing-serde v0.2.0
-  Downloaded axum-macros v0.5.1
-  Downloaded icu_provider v2.3.1
-  Downloaded log v0.4.34
-  Downloaded ipnet v2.12.2
-  Downloaded parking_lot_core v0.9.12
-  Downloaded tower-layer v0.3.3
-  Downloaded quinn-udp v0.5.16
-  Downloaded httparse v1.10.1
-  Downloaded tower-service v0.3.3
-  Downloaded once_cell v1.21.4
-  Downloaded rustls-pki-types v1.15.1
-  Downloaded getrandom v0.2.17
-  Downloaded zerofrom v0.1.8
-  Downloaded serde_derive v1.0.229
-  Downloaded bytes v1.12.1
-  Downloaded version_check v0.9.5
-  Downloaded yoke-derive v0.8.4
-  Downloaded parking_lot v0.12.5
-  Downloaded utf8_iter v1.0.4
   Downloaded getrandom v0.4.3
-  Downloaded ryu v1.0.23
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded httpdate v1.0.3
+  Downloaded httparse v1.10.1
+  Downloaded getrandom v0.2.17
+  Downloaded serde_path_to_error v0.1.20
+  Downloaded matchit v0.8.4
+  Downloaded parking_lot v0.12.5
+  Downloaded serde_urlencoded v0.7.1
+  Downloaded rand_core v0.10.1
+  Downloaded subtle v2.6.1
+  Downloaded serde_derive v1.0.229
+  Downloaded chacha20 v0.10.2
+  Downloaded nu-ansi-term v0.50.3
   Downloaded smallvec v1.16.3
+  Downloaded futures-channel v0.3.34
   Downloaded proc-macro2 v1.0.107
+  Downloaded parking_lot_core v0.9.12
+  Downloaded sharded-slab v0.1.7
   Downloaded base64 v0.22.1
+  Downloaded rustls-pki-types v1.15.1
+  Downloaded litemap v0.8.3
+  Downloaded log v0.4.34
+  Downloaded icu_provider v2.3.1
   Downloaded icu_normalizer_data v2.3.0
   Downloaded socket2 v0.6.5
-  Downloaded want v0.3.2
-  Downloaded icu_locale_core v2.3.0
-  Downloaded serde v1.0.229
-  Downloaded sharded-slab v0.1.7
   Downloaded base64 v0.23.1
-  Downloaded serde_core v1.0.229
-  Downloaded thiserror-impl v2.0.21
-  Downloaded tracing-log v0.2.0
-  Downloaded quinn v0.11.12
-  Downloaded rustls-webpki v0.103.15
   Downloaded icu_collections v2.3.0
-  Downloaded mio v1.2.4
-  Downloaded tinystr v0.8.4
-  Downloaded zerofrom-derive v0.1.8
-  Downloaded sync_wrapper v1.0.2
-  Downloaded icu_properties v2.3.0
-  Downloaded rand v0.10.3
-  Downloaded cc v1.8.0
-  Downloaded writeable v0.6.4
-  Downloaded memchr v2.8.3
   Downloaded http v1.5.0
-  Downloaded hyper-util v0.1.21
+  Downloaded quinn-udp v0.5.16
+  Downloaded bitflags v2.13.2
+  Downloaded quinn v0.11.12
+  Downloaded ryu v1.0.23
+  Downloaded bytes v1.12.1
+  Downloaded serde v1.0.229
+  Downloaded icu_locale_core v2.3.0
+  Downloaded mio v1.2.4
+  Downloaded serde_core v1.0.229
+  Downloaded memchr v2.8.3
+  Downloaded rustls-webpki v0.103.15
+  Downloaded icu_properties v2.3.0
+  Downloaded cc v1.8.0
+  Downloaded rand v0.10.3
   Downloaded idna v1.1.0
-  Downloaded aho-corasick v1.1.5
-  Downloaded hashbrown v0.14.5
-  Downloaded hyper v1.12.0
-  Downloaded icu_properties_data v2.3.0
-  Downloaded reqwest v0.12.28
-  Downloaded rusqlite v0.32.1
-  Downloaded serde_json v1.0.154
-  Downloaded axum v0.8.9
   Downloaded futures-util v0.3.34
-  Downloaded zeroize v1.9.1
-  Downloaded tokio-rustls v0.26.6
-  Downloaded tracing-attributes v0.1.31
-  Downloaded synstructure v0.14.0
+  Downloaded hashbrown v0.14.5
+  Downloaded hyper-util v0.1.21
+  Downloaded serde_json v1.0.154
+  Downloaded rusqlite v0.32.1
+  Downloaded aho-corasick v1.1.5
+  Downloaded hyper v1.12.0
+  Downloaded reqwest v0.12.28
+  Downloaded icu_properties_data v2.3.0
   Downloaded quinn-proto v0.11.19
-  Downloaded zmij v1.0.23
-  Downloaded zerovec-derive v0.11.6
   Downloaded regex-syntax v0.8.11
-  Downloaded syn v3.0.9
   Downloaded rustls v0.23.45
-  Downloaded yoke v0.8.3
-  Downloaded thiserror v2.0.21
-  Downloaded tracing-core v0.1.36
   Downloaded icu_normalizer v2.3.0
   Downloaded regex-automata v0.4.18
   Downloaded libc v0.2.190
-  Downloaded uuid v1.28.0
-  Downloaded unicode-ident v1.0.27
   Downloaded ring v0.17.14
+  Downloaded syn v3.0.9
+  Downloaded thiserror-impl v2.0.21
+  Downloaded tracing-attributes v0.1.31
   Downloaded tower-http v0.6.11
-  Downloaded tower v0.5.3
-  Downloaded url v2.5.8
-  Downloaded zerotrie v0.2.5
-  Downloaded zerovec v0.11.8
-  Downloaded libsqlite3-sys v0.30.1
-  Downloaded webpki-roots v1.0.9
   Downloaded tracing-subscriber v0.3.23
-  Downloaded vcpkg v0.2.15
-  Downloaded syn v2.0.119
-  Downloaded zerocopy v0.8.62
-  Downloaded tracing v0.1.44
+  Downloaded version_check v0.9.5
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded yoke v0.8.3
+  Downloaded thread_local v1.1.10
+  Downloaded tracing-serde v0.2.0
+  Downloaded tower-layer v0.3.3
+  Downloaded utf8_iter v1.0.4
+  Downloaded tower-service v0.3.3
+  Downloaded thiserror v2.0.21
+  Downloaded zerovec-derive v0.11.6
+  Downloaded zmij v1.0.23
+  Downloaded url v2.5.8
+  Downloaded tinyvec v1.13.3
+  Downloaded try-lock v0.2.5
   Downloaded tokio v1.53.2
-    Finished `release` profile [optimized] target(s) in 8.53s
+  Downloaded webpki-roots v1.0.9
+  Downloaded zerofrom v0.1.8
+  Downloaded zerocopy v0.8.62
+  Downloaded want v0.3.2
+  Downloaded yoke-derive v0.8.4
+  Downloaded sync_wrapper v1.0.2
+  Downloaded tokio-macros v2.7.2
+  Downloaded untrusted v0.9.0
+  Downloaded synstructure v0.14.0
+  Downloaded tracing-log v0.2.0
+  Downloaded zeroize v1.9.1
+  Downloaded tokio-rustls v0.26.6
+  Downloaded tinystr v0.8.4
+  Downloaded unicode-ident v1.0.27
+  Downloaded writeable v0.6.4
+  Downloaded tracing-core v0.1.36
+  Downloaded uuid v1.28.0
+  Downloaded zerotrie v0.2.5
+  Downloaded tower v0.5.3
+  Downloaded vcpkg v0.2.15
+  Downloaded zerovec v0.11.8
+  Downloaded tracing v0.1.44
+  Downloaded libsqlite3-sys v0.30.1
+  Downloaded syn v2.0.119
+    Finished `release` profile [optimized] target(s) in 24.43s

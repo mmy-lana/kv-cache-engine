@@ -1,0 +1,35 @@
+# Multi-stage: rust builder (musl static) → alpine runtime with non-root user.
+# Build context: repository root (docker/compose.yaml sets it).
+FROM rust:1-slim AS builder
+RUN apt-get update && apt-get install -y --no-install-recommends musl-tools musl-dev clang && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY apps/api/Cargo.toml apps/api/Cargo.lock* ./
+COPY apps/api/src ./src
+COPY apps/api/tests ./tests
+# Detect host arch and pick the matching musl target; wrap clang so the musl
+# sysroot headers win over Debian's glibc ones (ring's C build needs this).
+RUN set -eux; \
+    case "$(uname -m)" in \
+      aarch64) MT=aarch64-unknown-linux-musl; INC=/usr/include/aarch64-linux-musl ;; \
+      x86_64)  MT=x86_64-unknown-linux-musl;  INC=/usr/include/x86_64-linux-musl  ;; \
+      *) echo "unsupported arch $(uname -m)" >&2; exit 1 ;; \
+    esac; \
+    rustup target add "$MT"; \
+    printf '#!/bin/sh\nexec clang -I%s "$@"\n' "$INC" > /usr/local/bin/clang-musl; \
+    chmod +x /usr/local/bin/clang-musl; \
+    echo "$MT" > /mt
+ENV CC_aarch64_unknown_linux_musl=clang-musl \
+    CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=clang \
+    CC_x86_64_unknown_linux_musl=clang-musl \
+    CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=clang
+RUN MT=$(cat /mt) && cargo build --release --target "$MT" \
+    && cp "target/$MT/release/kv-cache-engine" /out-kv-cache-engine
+
+FROM alpine:3.20 AS runtime
+RUN addgroup -S kv && adduser -S -G kv kv
+COPY --from=builder /out-kv-cache-engine /usr/local/bin/kv-cache-engine
+USER kv
+EXPOSE 8111
+HEALTHCHECK --interval=5s --timeout=3s --start-period=2s --retries=5 \
+  CMD wget -q -O- http://127.0.0.1:8111/api/health | grep -q '"status":"ok"' || exit 1
+ENTRYPOINT ["/usr/local/bin/kv-cache-engine"]
