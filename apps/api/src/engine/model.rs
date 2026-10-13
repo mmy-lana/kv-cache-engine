@@ -56,6 +56,9 @@ pub struct EngineConfig {
     pub max_value_bytes: u64,
     pub default_ttl_secs: u64,
     pub admin_token: Option<String>,
+    /// Dev-only escape hatch: when true, mutating routes stay open when
+    /// ADMIN_TOKEN is unset. Default false (fail-closed).
+    pub allow_unkeyed_admin: bool,
     pub cors_allowed_origin: String,
     pub seed_file: Option<String>,
     /// Snapshot store URL (TURSO_DATABASE_URL): `file:` → bundled LibSQL/SQLite,
@@ -75,6 +78,9 @@ impl EngineConfig {
             max_value_bytes: env_or("MAX_VALUE_BYTES", 1024 * 1024),
             default_ttl_secs: env_or("DEFAULT_TTL_SECS", 0),
             admin_token: std::env::var("ADMIN_TOKEN").ok().filter(|t| !t.is_empty()),
+            allow_unkeyed_admin: std::env::var("ALLOW_UNKEYED_ADMIN")
+                .map(|v| v == "true" || v == "1")
+                .unwrap_or(false),
             cors_allowed_origin: std::env::var("CORS_ALLOWED_ORIGIN")
                 .unwrap_or_else(|_| "http://localhost:5111".to_string()),
             seed_file: std::env::var("SEED_FILE").ok().filter(|s| !s.is_empty()),

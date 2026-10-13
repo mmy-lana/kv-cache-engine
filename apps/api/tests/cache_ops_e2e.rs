@@ -17,6 +17,7 @@ fn test_config() -> EngineConfig {
         max_value_bytes: 64 * 1024,
         default_ttl_secs: 0,
         admin_token: None,
+        allow_unkeyed_admin: true,
         cors_allowed_origin: "http://localhost:5111".into(),
         seed_file: None,
         snapshot_url: None,

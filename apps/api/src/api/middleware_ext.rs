@@ -166,19 +166,25 @@ fn requires_admin(method: &Method, path: &str) -> bool {
     }
 }
 
-/// When `ADMIN_TOKEN` is set, mutating endpoints require
-/// `Authorization: Bearer <token>` or `x-admin-token`; mismatch → 401 envelope.
+/// Fail-closed admin auth: when `ADMIN_TOKEN` is set, mutating endpoints
+/// require `Authorization: Bearer <token>` or `x-admin-token` (constant-time
+/// compare). When it is unset, mutating endpoints are rejected with 401
+/// unless the operator explicitly opted in with `ALLOW_UNKEYED_ADMIN=true`
+/// (local development only). Reads always pass.
 pub async fn admin_auth_mw(
     axum::extract::State(state): axum::extract::State<SharedState>,
     req: Request,
     next: Next,
 ) -> Response {
-    let Some(token) = state.config.admin_token.clone() else {
-        return next.run(req).await;
-    };
     if !requires_admin(req.method(), req.uri().path()) {
         return next.run(req).await;
     }
+    let Some(token) = state.config.admin_token.clone() else {
+        if state.config.allow_unkeyed_admin {
+            return next.run(req).await;
+        }
+        return AppError::Unauthorized.into_response();
+    };
     let provided = req
         .headers()
         .get(header::AUTHORIZATION)
