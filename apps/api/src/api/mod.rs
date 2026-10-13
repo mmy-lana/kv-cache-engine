@@ -4,6 +4,7 @@
 //! handlers are added by the feature tasks.
 
 pub mod middleware_ext;
+pub mod routes;
 
 use axum::routing::get;
 use axum::Router;
@@ -29,9 +30,13 @@ pub async fn health(
 }
 
 pub fn build_router(state: SharedState) -> Router {
-    let body_limit = state.config.max_value_bytes.clamp(1024, 8 * 1024 * 1024) as usize;
+    // Body cap stays comfortably above the per-value cap so value-oversize
+    // requests reach the handler and get the explicit 400 size report
+    // (specs/03 §5), while still catching runaway bodies → 413.
+    let body_limit = state.config.max_value_bytes.clamp(512 * 1024, 8 * 1024 * 1024) as usize;
     Router::new()
         .route("/api/health", get(health))
+        .nest("/api/cache", routes::cache_router())
         .layer(RequestBodyLimitLayer::new(body_limit))
         .layer(axum::middleware::from_fn_with_state(state.clone(), middleware_ext::admin_auth_mw))
         .layer(axum::middleware::from_fn(middleware_ext::rate_limit_mw))

@@ -21,11 +21,11 @@ Legend: `[ ]` open · `[x]` done. Tasks are sequential; each task ends with a ve
 - [ ] **Exit criterion**: component test suite green; manual visual pass at 360/390/430/768/1024+ px widths; JsonTree renders a 3-level nested fixture with correct colors and collapse state.
 
 ### Task 3 — Feature Module 1 End-to-End: Cache Operations Console (Primary)
-- [ ] Backend handlers: `GET/SET/DELETE/EXISTS/TTL/KEYS` + `POST /api/cache/cas` + `POST /api/cache/flush` per specs/03 contracts (envelope responses, status codes, error codes).
-- [ ] LRU eviction: on insert past capacity, evict LRU (or expired-first) with metrics; unit + property tests for recency order.
-- [ ] CAS: atomic compare-and-set under write guard; 409 on mismatch with current value in `error.details`.
-- [ ] Frontend cache-ops feature: `TerminalInput` command bar (supports `SET k v [ttl]`, `GET k`, `DEL k`, `EXISTS k`, `TTL k`, `KEYS [pattern]`, `CAS k expected new`, `FLUSH`), command history (↑/↓), streaming-less request/response log pane.
-- [ ] `KeyList` wired to KEYS with glob filtering, live TTL countdown badges, selection opens entry in JsonTree.
+- [x] Backend handlers: `GET/SET/DELETE/EXISTS/TTL/KEYS` + `POST /api/cache/cas` + `POST /api/cache/flush` per specs/03 contracts (envelope responses, status codes, error codes).
+- [x] LRU eviction: on insert past capacity, evict LRU (or expired-first) with metrics; unit + property tests for recency order.
+- [x] CAS: atomic compare-and-set under write guard; 409 on mismatch with current value in `error.details`.
+- [x] Frontend cache-ops feature: `TerminalInput` command bar (supports `SET k v [ttl]`, `GET k`, `DEL k`, `EXISTS k`, `TTL k`, `KEYS [pattern]`, `CAS k expected new`, `FLUSH`), command history (↑/↓), streaming-less request/response log pane.
+- [x] `KeyList` wired to KEYS with glob filtering, live TTL countdown badges, selection opens entry in JsonTree.
 - [ ] **Exit criterion**: full round trip — SET via UI terminal → visible in KeyList → GET returns value with hit_count+1 → TTL countdown reaches 0 and entry vanishes → DELETE returns tombstone envelope; e2e test asserting the same via API.
 
 ### Task 4 — Feature Module 2 End-to-End: Stats Inspector, JSON Explorer & Snapshots (Secondary)

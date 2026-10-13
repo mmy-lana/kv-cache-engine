@@ -1,73 +1,73 @@
 $ bash scripts/build.sh
     Updating crates.io index
  Downloading crates ...
-  Downloaded getrandom v0.4.3
-  Downloaded form_urlencoded v1.2.2
-  Downloaded futures-core v0.3.34
   Downloaded cfg-if v1.0.5
-  Downloaded errno v0.3.14
+  Downloaded atomic-waker v1.1.2
+  Downloaded mime v0.3.17
+  Downloaded futures-core v0.3.34
   Downloaded futures-task v0.3.34
   Downloaded http-body v1.1.0
-  Downloaded mime v0.3.17
-  Downloaded httpdate v1.0.3
-  Downloaded lazy_static v1.5.1
-  Downloaded tracing-serde v0.2.0
-  Downloaded atomic-waker v1.1.2
   Downloaded axum-core v0.5.6
-  Downloaded sync_wrapper v1.0.2
-  Downloaded itoa v1.0.18
-  Downloaded tower-layer v0.3.3
+  Downloaded tokio-macros v2.7.2
   Downloaded matchers v0.2.0
-  Downloaded percent-encoding v2.3.2
+  Downloaded tower-layer v0.3.3
+  Downloaded sync_wrapper v1.0.2
+  Downloaded form_urlencoded v1.2.2
+  Downloaded httpdate v1.0.3
   Downloaded thread_local v1.1.10
   Downloaded tower-service v0.3.3
+  Downloaded percent-encoding v2.3.2
+  Downloaded errno v0.3.14
+  Downloaded itoa v1.0.18
   Downloaded serde_urlencoded v0.7.1
+  Downloaded tracing-serde v0.2.0
+  Downloaded lazy_static v1.5.1
   Downloaded scopeguard v1.2.0
-  Downloaded pin-project-lite v0.2.17
-  Downloaded http-body-util v0.1.5
   Downloaded nu-ansi-term v0.50.3
-  Downloaded lock_api v0.4.14
-  Downloaded signal-hook-registry v1.4.8
+  Downloaded axum-macros v0.5.1
+  Downloaded zmij v1.0.23
+  Downloaded quote v1.0.47
+  Downloaded serde_path_to_error v0.1.20
   Downloaded slab v0.4.12
+  Downloaded http-body-util v0.1.5
   Downloaded thiserror v2.0.21
   Downloaded tracing-log v0.2.0
-  Downloaded quote v1.0.47
-  Downloaded tokio-macros v2.7.2
+  Downloaded pin-project-lite v0.2.17
   Downloaded thiserror-impl v2.0.21
-  Downloaded zmij v1.0.23
-  Downloaded axum-macros v0.5.1
-  Downloaded parking_lot_core v0.9.12
-  Downloaded bitflags v2.13.2
   Downloaded matchit v0.8.4
-  Downloaded once_cell v1.21.4
-  Downloaded serde_path_to_error v0.1.20
-  Downloaded smallvec v1.16.3
-  Downloaded tracing-attributes v0.1.31
-  Downloaded unicode-ident v1.0.27
+  Downloaded bitflags v2.13.2
   Downloaded httparse v1.10.1
+  Downloaded smallvec v1.16.3
+  Downloaded parking_lot_core v0.9.12
+  Downloaded lock_api v0.4.14
+  Downloaded parking_lot v0.12.5
+  Downloaded once_cell v1.21.4
   Downloaded log v0.4.34
-  Downloaded serde_core v1.0.229
+  Downloaded socket2 v0.6.5
+  Downloaded bytes v1.12.1
   Downloaded serde_derive v1.0.229
   Downloaded sharded-slab v0.1.7
-  Downloaded parking_lot v0.12.5
   Downloaded proc-macro2 v1.0.107
-  Downloaded ryu v1.0.23
-  Downloaded socket2 v0.6.5
+  Downloaded tracing-attributes v0.1.31
+  Downloaded getrandom v0.4.3
   Downloaded tracing-core v0.1.36
+  Downloaded ryu v1.0.23
+  Downloaded signal-hook-registry v1.4.8
+  Downloaded unicode-ident v1.0.27
   Downloaded uuid v1.28.0
-  Downloaded bytes v1.12.1
-  Downloaded serde v1.0.229
-  Downloaded mio v1.2.4
-  Downloaded memchr v2.8.3
+  Downloaded serde_core v1.0.229
   Downloaded http v1.5.0
+  Downloaded memchr v2.8.3
+  Downloaded mio v1.2.4
+  Downloaded serde v1.0.229
   Downloaded tower v0.5.3
   Downloaded hyper-util v0.1.21
-  Downloaded futures-util v0.3.34
+  Downloaded tower-http v0.6.11
   Downloaded axum v0.8.9
   Downloaded serde_json v1.0.154
   Downloaded aho-corasick v1.1.5
+  Downloaded futures-util v0.3.34
   Downloaded hyper v1.12.0
-  Downloaded tower-http v0.6.11
   Downloaded tracing-subscriber v0.3.23
   Downloaded syn v2.0.119
   Downloaded syn v3.0.9
@@ -76,4 +76,14 @@ $ bash scripts/build.sh
   Downloaded regex-automata v0.4.18
   Downloaded libc v0.2.190
   Downloaded tokio v1.53.2
-    Finished `release` profile [optimized] target(s) in 14.21s
+    Blocking waiting for file lock on build directory
+warning: function `CacheMap_is_expired` should have a snake case name
+   --> src/api/routes.rs:174:4
+    |
+174 | fn CacheMap_is_expired(e: &Entry, now: i64) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `cache_map_is_expired`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: `kv-cache-engine` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 23.24s

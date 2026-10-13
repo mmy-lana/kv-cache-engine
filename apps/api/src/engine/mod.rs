@@ -186,13 +186,19 @@ impl CacheMap {
         }
 
         let created = !self.map.contains_key(key);
+        // An overwrite never adds an entry; its byte budget excludes the victim
+        // it replaces (specs/03 §3: eviction only when the insert would push
+        // len > capacity or bytes over budget).
+        let replacing_old_size = if created { 0 } else { self.map.get(key).map(|e| e.size_bytes).unwrap_or(0) };
         let mut evicted_ttl: u64 = 0;
         let mut evicted_lru: u64 = 0;
 
         // Expired-first preference: reclaim already-expired entries before touching LRU.
         loop {
-            if self.map.len() < limits.capacity_entries as usize
-                && (self.bytes_used + size_bytes) <= limits.capacity_bytes
+            let effective_len = self.map.len() - if created { 0 } else { 1 };
+            let effective_bytes = self.bytes_used.saturating_sub(replacing_old_size);
+            if effective_len < limits.capacity_entries as usize
+                && (effective_bytes + size_bytes) <= limits.capacity_bytes
             {
                 break;
             }

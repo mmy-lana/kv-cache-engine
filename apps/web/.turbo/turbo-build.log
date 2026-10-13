@@ -1,10 +1,10 @@
 $ tsc -b && vite build
 vite v6.4.4 building for production...
 transforming...
-✓ 41 modules transformed.
+✓ 51 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/index.html                   0.43 kB │ gzip:  0.29 kB
-dist/assets/index-CfFTn_II.css   11.95 kB │ gzip:  3.54 kB
-dist/assets/index-Bg_CQMup.js   284.63 kB │ gzip: 84.13 kB
-✓ built in 654ms
+dist/index.html                   0.70 kB │ gzip:  0.46 kB
+dist/assets/index-CCxgO4Ob.css   12.92 kB │ gzip:  3.82 kB
+dist/assets/index-BLFxoJ77.js   304.83 kB │ gzip: 90.46 kB
+✓ built in 667ms
