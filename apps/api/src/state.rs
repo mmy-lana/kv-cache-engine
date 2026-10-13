@@ -2,13 +2,14 @@
 //! sweeper wakeup handle, and immutable engine config.
 
 use std::collections::HashMap;
-use std::sync::atomic::Ordering;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, RwLock};
 use std::time::Instant;
 
 use tokio::sync::Notify;
 
 use crate::engine::model::{EngineConfig, Metrics};
+use crate::snapshot::SnapshotHandle;
 use crate::engine::CacheMap;
 use crate::meta::now_ms;
 
@@ -19,19 +20,34 @@ pub struct AppState {
     pub sweeper: Arc<Notify>,
     pub config: Arc<EngineConfig>,
     pub started_at: Instant,
+    /// Present only when TURSO_DATABASE_URL is set (specs/01 §3.1).
+    pub snapshot: Option<Arc<SnapshotHandle>>,
+    /// Flipped by SET/DELETE/CAS/FLUSH; the auto-persister skips clean cycles.
+    pub dirty: AtomicBool,
 }
 
 pub type SharedState = Arc<AppState>;
 
 impl AppState {
     pub fn new(config: EngineConfig) -> Self {
+        let snapshot = config.snapshot_url.as_deref().and_then(SnapshotHandle::from_url).map(Arc::new);
         Self {
             cache: Arc::new(RwLock::new(CacheMap::new())),
             metrics: Arc::new(Metrics::default()),
             sweeper: Arc::new(Notify::new()),
             config: Arc::new(config),
             started_at: Instant::now(),
+            snapshot,
+            dirty: AtomicBool::new(false),
         }
+    }
+
+    pub fn mark_dirty(&self) {
+        self.dirty.store(true, Ordering::Relaxed);
+    }
+
+    pub fn persistence_enabled(&self) -> bool {
+        self.snapshot.is_some()
     }
 
     /// Wake the sweeper early (e.g. after a SET that arms a new earliest deadline).

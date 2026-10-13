@@ -29,11 +29,11 @@ Legend: `[ ]` open · `[x]` done. Tasks are sequential; each task ends with a ve
 - [ ] **Exit criterion**: full round trip — SET via UI terminal → visible in KeyList → GET returns value with hit_count+1 → TTL countdown reaches 0 and entry vanishes → DELETE returns tombstone envelope; e2e test asserting the same via API.
 
 ### Task 4 — Feature Module 2 End-to-End: Stats Inspector, JSON Explorer & Snapshots (Secondary)
-- [ ] Backend `GET /api/stats`: key count, bytes_used, capacity utilization, hits/misses/sets/deletes, hit ratio, evictions split ttl/lru, uptime; per specs/04 contract.
-- [ ] Frontend stats inspector: StatChip grid with hit-ratio sparkline (rolling window), refresh interval selector (1s/5s/off), manual refresh.
-- [ ] JSON tree explorer view for a selected key: full JsonTree with metadata header (created_at, expires_at, hit_count, size bytes) and value diff highlight between refreshes.
-- [ ] Snapshot workflow: optional Turso client (`snapshot/`), `POST /api/snapshot/save`, `POST /api/snapshot/load`, `GET /api/snapshot/list`; UI panel showing last-snapshot time, save/load buttons, auto-interval toggle; graceful degraded mode when Turso is unconfigured (panel shows "persistence disabled", endpoints return 503 `{code:"persistence_disabled"}`).
-- [ ] **Exit criterion**: stats reflect a scripted traffic run exactly (verified against counter assertions); snapshot round trip against a local LibSQL file URL restores an equal map (deep-compare test).
+- [x] Backend `GET /api/stats`: key count, bytes_used, capacity utilization, hits/misses/sets/deletes, hit ratio, evictions split ttl/lru, uptime; per specs/04 contract.
+- [x] Frontend stats inspector: StatChip grid with hit-ratio sparkline (rolling window), refresh interval selector (1s/5s/off), manual refresh.
+- [x] JSON tree explorer view for a selected key: full JsonTree with metadata header (created_at, expires_at, hit_count, size bytes) and value diff highlight between refreshes.
+- [x] Snapshot workflow: optional Turso client (`snapshot/`), `POST /api/snapshot/save`, `POST /api/snapshot/load`, `GET /api/snapshot/list`; UI panel showing last-snapshot time, save/load buttons, auto-interval toggle; graceful degraded mode when Turso is unconfigured (panel shows "persistence disabled", endpoints return 503 `{code:"persistence_disabled"}`).
+- [x] **Exit criterion**: stats reflect a scripted traffic run exactly (verified against counter assertions); snapshot round trip against a local LibSQL file URL restores an equal map (deep-compare test).
 
 ### Task 5 — Routing Shell, State Management & Responsive Verification
 - [ ] Router: `/` (console + keylist), `/explore` (full-page JsonTree explorer), `/stats`, `/snapshots`, 404 route; layout with persistent header showing connection status chip.

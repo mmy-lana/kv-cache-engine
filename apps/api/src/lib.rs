@@ -6,5 +6,6 @@ pub mod dto;
 pub mod engine;
 pub mod error;
 pub mod meta;
+pub mod snapshot;
 pub mod state;
 pub mod sweeper;

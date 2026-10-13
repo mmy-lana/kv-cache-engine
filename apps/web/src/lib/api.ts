@@ -122,4 +122,17 @@ export const api = {
   cas: (req: import("@kv-cache-engine/shared").CasRequest) =>
     request<import("@kv-cache-engine/shared").SetResult>("POST", "/api/cache/cas", req as unknown as JsonValue),
   flush: () => request<import("@kv-cache-engine/shared").FlushResult>("POST", "/api/cache/flush"),
+  snapshotSave: (snapshotName?: string) =>
+    request<import("@kv-cache-engine/shared").SnapshotSaveResult>(
+      "POST",
+      "/api/snapshot/save",
+      (snapshotName ? { snapshot_name: snapshotName } : {}) as unknown as JsonValue,
+    ),
+  snapshotLoad: (snapshotName?: string) =>
+    request<import("@kv-cache-engine/shared").SnapshotLoadResult>(
+      "POST",
+      "/api/snapshot/load",
+      (snapshotName ? { snapshot_name: snapshotName } : {}) as unknown as JsonValue,
+    ),
+  snapshotList: () => request<import("@kv-cache-engine/shared").SnapshotSummary[]>("GET", "/api/snapshot/list"),
 };

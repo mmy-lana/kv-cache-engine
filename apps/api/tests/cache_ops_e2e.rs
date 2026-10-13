@@ -19,6 +19,7 @@ fn test_config() -> EngineConfig {
         admin_token: None,
         cors_allowed_origin: "http://localhost:5111".into(),
         seed_file: None,
+        snapshot_url: None,
     }
 }
 

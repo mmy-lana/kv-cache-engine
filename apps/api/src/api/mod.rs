@@ -6,7 +6,7 @@
 pub mod middleware_ext;
 pub mod routes;
 
-use axum::routing::get;
+use axum::routing::{get, post};
 use axum::Router;
 use tower_http::catch_panic::CatchPanicLayer;
 use tower_http::limit::RequestBodyLimitLayer;
@@ -24,7 +24,7 @@ pub async fn health(
         status: "ok".to_string(),
         uptime_ms: state.uptime_ms(),
         version: env!("CARGO_PKG_VERSION").to_string(),
-        persistence_enabled: false,
+        persistence_enabled: state.persistence_enabled(),
     };
     Ok(axum::Json(crate::dto::ApiResponseEnvelope::ok(data, request_meta())))
 }
@@ -37,6 +37,10 @@ pub fn build_router(state: SharedState) -> Router {
     Router::new()
         .route("/api/health", get(health))
         .nest("/api/cache", routes::cache_router())
+        .route("/api/stats", get(routes::stats))
+        .route("/api/snapshot/save", post(routes::snapshot_save))
+        .route("/api/snapshot/load", post(routes::snapshot_load))
+        .route("/api/snapshot/list", get(routes::snapshot_list))
         .layer(RequestBodyLimitLayer::new(body_limit))
         .layer(axum::middleware::from_fn_with_state(state.clone(), middleware_ext::admin_auth_mw))
         .layer(axum::middleware::from_fn(middleware_ext::rate_limit_mw))

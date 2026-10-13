@@ -58,6 +58,9 @@ pub struct EngineConfig {
     pub admin_token: Option<String>,
     pub cors_allowed_origin: String,
     pub seed_file: Option<String>,
+    /// Snapshot store URL (TURSO_DATABASE_URL): `file:` → bundled LibSQL/SQLite,
+    /// `https://` → Turso HTTP pipeline. None = persistence disabled.
+    pub snapshot_url: Option<String>,
 }
 
 fn env_or(key: &str, default: u64) -> u64 {
@@ -75,6 +78,7 @@ impl EngineConfig {
             cors_allowed_origin: std::env::var("CORS_ALLOWED_ORIGIN")
                 .unwrap_or_else(|_| "http://localhost:5111".to_string()),
             seed_file: std::env::var("SEED_FILE").ok().filter(|s| !s.is_empty()),
+            snapshot_url: std::env::var("TURSO_DATABASE_URL").ok().filter(|u| !u.is_empty()),
         }
     }
 

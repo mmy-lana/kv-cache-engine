@@ -5,6 +5,7 @@ use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use axum::Json;
 use serde::Deserialize;
+use std::sync::Arc;
 use serde_json::Value as JsonValue;
 
 use crate::dto::{
@@ -16,6 +17,7 @@ use crate::engine::now_ms;
 use crate::error::AppError;
 use crate::meta::request_meta;
 use crate::state::SharedState;
+use crate::dto::StatsDto;
 
 type ApiEnvelope<T> = ApiResponseEnvelope<T>;
 
@@ -133,6 +135,7 @@ pub async fn set_key(
                 outcome.evicted_lru,
             );
             drop(cache);
+            state.mark_dirty();
             state.wake_sweeper();
             let result = SetResult {
                 key: req.key,
@@ -161,18 +164,14 @@ pub async fn delete_key(
     let expired = cache
         .map
         .get(&key)
-        .map(|e| CacheMap_is_expired(e, now))
+        .map(|e| crate::engine::CacheMap::is_expired(e, now))
         .unwrap_or(false);
     let deleted = cache.remove(&key).is_some() && !expired;
     if deleted {
         state.metrics.deletes.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        state.mark_dirty();
     }
     Ok(ok(DeleteResult { key, deleted }))
-}
-
-// small indirection so the borrow above reads clearly
-fn CacheMap_is_expired(e: &Entry, now: i64) -> bool {
-    crate::engine::CacheMap::is_expired(e, now)
 }
 
 /// GET /api/cache/{key}/exists
@@ -352,6 +351,7 @@ pub async fn cas(
     }
     crate::state::record_evictions(&state.metrics, outcome.evicted_ttl, outcome.evicted_lru);
     drop(cache);
+    state.mark_dirty();
     state.wake_sweeper();
     Ok(ok(SetResult {
         key: req.key,
@@ -368,6 +368,7 @@ pub async fn flush(State(state): State<SharedState>) -> Result<Response, AppErro
     let freed_bytes = cache.bytes_used;
     *cache = crate::engine::CacheMap::new();
     drop(cache);
+    state.mark_dirty();
     state.wake_sweeper();
     Ok(ok(FlushResult { flushed, freed_bytes }))
 }
@@ -382,4 +383,193 @@ pub fn cache_router() -> axum::Router<SharedState> {
         .route("/{key}", get(get_key).delete(delete_key))
         .route("/{key}/exists", get(exists_key))
         .route("/{key}/ttl", get(ttl_key))
+}
+
+
+// ---------------------------------------------------------------------------
+// Stats (specs/04 §1)
+// ---------------------------------------------------------------------------
+
+/// GET /api/stats — counters + short read-guard snapshot.
+pub async fn stats(State(state): State<SharedState>) -> Result<Response, AppError> {
+    let now = now_ms();
+    let (hits, misses, sets, deletes, evictions_ttl, evictions_lru) = state.metrics.snapshot();
+    let (key_count, bytes_used) = {
+        let cache = state.cache.read().unwrap();
+        // live count excludes expired-not-yet-swept entries via the index
+        let expired = cache
+            .expiry_index
+            .range(..(now + 1, String::new()))
+            .count() as u64;
+        (cache.map.len() as u64 - expired, cache.bytes_used)
+    };
+    let reads = hits + misses;
+    let hit_ratio = if reads == 0 {
+        0.0
+    } else {
+        (hits as f64 / reads as f64 * 10_000.0).round() / 10_000.0
+    };
+    Ok(ok(StatsDto {
+        key_count,
+        bytes_used,
+        capacity_entries: state.config.capacity_entries,
+        capacity_bytes: state.config.capacity_bytes,
+        hits,
+        misses,
+        sets,
+        deletes,
+        evictions_ttl,
+        evictions_lru,
+        hit_ratio,
+        uptime_secs: state.started_at.elapsed().as_secs(),
+    }))
+}
+
+// ---------------------------------------------------------------------------
+// Snapshots (specs/04 §3)
+// ---------------------------------------------------------------------------
+
+fn require_persistence(state: &SharedState) -> Result<Arc<crate::snapshot::SnapshotHandle>, AppError> {
+    state.snapshot.clone().ok_or(AppError::PersistenceDisabled)
+}
+
+#[derive(Deserialize)]
+pub struct SaveBody {
+    #[serde(default)]
+    pub snapshot_name: Option<String>,
+    #[serde(default)]
+    pub source: Option<String>,
+}
+
+/// POST /api/snapshot/save — read-guard clone, network write after drop.
+pub async fn snapshot_save(
+    State(state): State<SharedState>,
+    body: String,
+) -> Result<Response, AppError> {
+    let handle = require_persistence(&state)?;
+    let body: SaveBody = if body.trim().is_empty() {
+        SaveBody { snapshot_name: None, source: None }
+    } else {
+        serde_json::from_str(&body)
+            .map_err(|e| AppError::BadRequest(format!("invalid snapshot/save body: {e}")))?
+    };
+    let name = body
+        .snapshot_name
+        .unwrap_or_else(|| format!("snap-{}", now_ms()));
+    if name.is_empty() || name.len() > 128 {
+        return Err(AppError::BadRequest("snapshot_name must be 1..128 chars".into()));
+    }
+    let source = match body.source.as_deref() {
+        Some("auto") => crate::snapshot::SnapshotSource::Auto,
+        Some("shutdown") => crate::snapshot::SnapshotSource::Shutdown,
+        _ => crate::snapshot::SnapshotSource::Manual,
+    };
+    let now = now_ms();
+    // Serialize under a single read guard; I/O happens after the guard is dropped.
+    let rows: Vec<crate::snapshot::SnapshotRow> = {
+        let cache = state.cache.read().unwrap();
+        cache
+            .live_keys_sorted(now)
+            .iter()
+            .filter_map(|k| {
+                cache.peek(k, now).map(|e| crate::snapshot::SnapshotRow {
+                    key: k.clone(),
+                    value_json: serde_json::to_string(&e.value).unwrap_or_default(),
+                    expires_at: e.expires_at,
+                    created_at: e.created_at,
+                    size_bytes: e.size_bytes,
+                })
+            })
+            .collect()
+    };
+    let entries_saved = rows.len() as u64;
+    let bytes_saved: u64 = rows.iter().map(|r| r.size_bytes).sum();
+    handle.save(&name, source, state.uptime_ms(), &rows, now).await?;
+    Ok(ok(crate::dto::SnapshotSaveResult {
+        snapshot_name: name,
+        entries_saved,
+        bytes_saved,
+        created_at: now,
+    }))
+}
+
+#[derive(Deserialize)]
+pub struct LoadBody {
+    #[serde(default)]
+    pub snapshot_name: Option<String>,
+}
+
+/// POST /api/snapshot/load — replace the map wholesale under one write guard.
+pub async fn snapshot_load(
+    State(state): State<SharedState>,
+    body: String,
+) -> Result<Response, AppError> {
+    let handle = require_persistence(&state)?;
+    let body: LoadBody = if body.trim().is_empty() {
+        LoadBody { snapshot_name: None }
+    } else {
+        serde_json::from_str(&body)
+            .map_err(|e| AppError::BadRequest(format!("invalid snapshot/load body: {e}")))?
+    };
+    let name = match body.snapshot_name {
+        Some(n) => n,
+        None => handle
+            .latest_name()
+            .await?
+            .ok_or(AppError::NotFound)?,
+    };
+    let rows = handle.load(&name).await?;
+    if rows.is_empty() {
+        // either truly empty or unknown name — distinguish via list
+        let known = handle
+            .list()
+            .await?
+            .iter()
+            .any(|s| s.snapshot_name == name);
+        if !known {
+            return Err(AppError::NotFound);
+        }
+    }
+    let now = now_ms();
+    let mut restored = 0u64;
+    let mut skipped_expired = 0i64;
+    {
+        let mut cache = state.cache.write().unwrap();
+        let mut fresh = crate::engine::CacheMap::new();
+        let limits = state.config.limits();
+        for r in rows {
+            let value: JsonValue = match serde_json::from_str(&r.value_json) {
+                Ok(v) => v,
+                Err(_) => continue, // schema-validate before entering the map
+            };
+            if r.value_json.len() as u64 > limits.max_value_bytes {
+                continue;
+            }
+            if matches!(r.expires_at, Some(exp) if now >= exp) {
+                skipped_expired += 1;
+                continue;
+            }
+            if fresh
+                .insert(&r.key, value, r.expires_at, now, &limits)
+                .is_ok()
+            {
+                restored += 1;
+            }
+        }
+        // wholesale replace; lifetime counters persist
+        *cache = fresh;
+    }
+    state.mark_dirty();
+    Ok(ok(crate::dto::SnapshotLoadResult {
+        snapshot_name: name,
+        restored,
+        skipped_expired,
+    }))
+}
+
+/// GET /api/snapshot/list
+pub async fn snapshot_list(State(state): State<SharedState>) -> Result<Response, AppError> {
+    let handle = require_persistence(&state)?;
+    let summaries = handle.list().await?;
+    Ok(ok(summaries))
 }
