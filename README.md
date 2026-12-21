@@ -24,7 +24,8 @@ remote, optional snapshot store.
 | Variable | Default | Meaning |
 |---|---|---|
 | `PORT` | `8111` | Backend listen port |
-| `ADMIN_TOKEN` | unset | When set, mutating endpoints require `Authorization: Bearer <token>` or `x-admin-token` |
+| `ADMIN_TOKEN` | unset | When set, mutating endpoints require `Authorization: Bearer <token>` or `x-admin-token` (constant-time compare). **When unset, mutating endpoints are rejected with `401`** — see the auth note below |
+| `ALLOW_UNKEYED_ADMIN` | unset | **Local development only.** `true` allows mutating endpoints without a token when `ADMIN_TOKEN` is unset |
 | `CORS_ALLOWED_ORIGIN` | `http://localhost:5111` | Allowed browser origin |
 | `CACHE_CAPACITY` | `100000` | Max live entries (LRU eviction beyond) |
 | `CACHE_MAX_BYTES` | `268435456` (256 MiB) | Aggregate value-byte budget |
@@ -34,6 +35,30 @@ remote, optional snapshot store.
 | `TURSO_DATABASE_URL` | unset | Enables snapshot persistence (`file:` → local LibSQL/SQLite, `libsql://`/`https://` → Turso HTTP) |
 | `TURSO_AUTH_TOKEN` | unset | Bearer token for the Turso HTTP API |
 | `SNAPSHOT_AUTO_INTERVAL_SECS` | unset | Auto-snapshot interval; saves only when the cache changed since last save |
+
+## Authentication (fail-closed)
+
+Reads (`GET`) are always allowed. **Every mutating route** (`POST`, `PUT`, `PATCH`, `DELETE`) is
+gated — `middleware_ext.rs::admin_auth_mw`:
+
+| `ADMIN_TOKEN` | `ALLOW_UNKEYED_ADMIN` | Mutating request |
+|---|---|---|
+| set | *(any)* | requires `Authorization: Bearer <token>` or `x-admin-token`; otherwise **401** |
+| unset | unset | **401 `{"code":"unauthorized"}`** — the gate is fail-closed |
+| unset | `true` | allowed (local development only) |
+
+So a fresh instance with no environment configured will answer `GET /api/health` and
+`GET /api/stats`, but **`POST /api/cache` returns 401** until you export `ADMIN_TOKEN`:
+
+```bash
+ADMIN_TOKEN=dev-token pnpm --filter @kv-cache-engine/backend dev
+curl -X POST http://127.0.0.1:8111/api/cache \
+  -H 'content-type: application/json' -H 'Authorization: Bearer dev-token' \
+  -d '{"key":"k1","value":"v1","ttl_secs":60}'
+```
+
+Routes live under `/api`: `/api/health`, `/api/stats`, `/api/snapshot/{save,load,list}`, and
+`/api/cache/{,keys,cas,flush,{key},{key}/exists,{key}/ttl}`.
 
 ## Local development
 
