@@ -79,3 +79,7 @@ docker compose -f docker/compose.yaml up -d --build
   HEALTHCHECK on `GET /api/health` (target image < 30 MB).
 - `frontend`: node build stage → nginx on **5111**, SPA fallback, `/api/*`
   proxied to `backend:8111`; starts after backend is healthy.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
